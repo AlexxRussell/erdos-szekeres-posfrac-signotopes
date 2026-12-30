@@ -1,0 +1,24 @@
+{
+  "challenge_module": "PosFracSignotopesChallenge",
+  "solution_module": "PosFracSignotopesSolution",
+  "theorem_names": [
+    "PosFracSignotopes.direct_cup_cap",
+    "PosFracSignotopes.thick_all",
+    "PosFracSignotopes.thick_large",
+    "PosFracSignotopes.ord_all",
+    "PosFracSignotopes.ord_large",
+    "PosFracSignotopes.alpha_uniform",
+    "PosFracSignotopes.ceiling_5M",
+    "PosFracSignotopes.ceiling_2M_all",
+    "PosFracSignotopes.ceiling_hitting",
+    "PosFracSignotopes.ceiling_blowup",
+    "PosFracSignotopes.ceiling_blowup_freq",
+    "PosFracSignotopes.ceiling_blowup_limsup"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

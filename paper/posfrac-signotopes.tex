@@ -1,0 +1,758 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Optimal Leading Exponents in the Positive-Fraction Erdos-Szekeres Theorem for Abstract 3-Signotopes},
+  pdfauthor={Alexander J. D. Russell},
+  pdfsubject={Positive-fraction Erdos-Szekeres theorems, direct thick cup-or-cap bounds, constant-factor ceilings, and self-contained cube-root upper bounds for uniform ordered 3-signotopes},
+  pdfkeywords={Erdos-Szekeres theorem, positive-fraction theorem, 3-signotopes, convex position, extremal combinatorics}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title[Positive-Fraction Erd\H{o}s--Szekeres for 3-Signotopes]{Optimal Leading Exponents in the Positive-Fraction Erd\H{o}s--Szekeres Theorem for Abstract 3-Signotopes}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{30 December 2026}
+\subjclass[2020]{52C10, 05D10, 52C30, 05C65}
+\keywords{Erd\H{o}s--Szekeres theorem, positive-fraction theorem, 3-signotopes, convex position, extremal combinatorics}
+
+\begin{document}
+
+\begin{abstract}
+We determine the optimal leading exponents in the positive-fraction Erd\H{o}s--Szekeres theorem for uniform ordered 3-signotopes, and therefore also for planar point sets in general position. Let $M(t)$ be the least integer forcing a convex $t$-subset in every uniform ordered 3-signotope on $M(t)$ elements, and let $\alpha_t^*$ be the supremum of fractions $\alpha>0$ such that every uniform ordered 3-signotope on $N\ge M(t)$ elements contains $t$ physically separated subsets of size at least $\alpha N$ whose transversals all realize the same convex order type. We prove that for all integers $t\ge 3$ and $s\ge 1$, avoiding $t$ separated subsets of size $s$ in common convex type implies
+\[
+  N \le 2^{29} t^4 s \, 2^{t + 1024\lfloor t^{1/3}\rfloor},
+\]
+and consequently $\log_2(1/\alpha_t^*) \le t + 1024\lfloor t^{1/3}\rfloor + 30 + 4\lceil\log_2 t\rceil$. For $t\ge 2^{120}$, the constant $1024$ may be replaced by $172$. The same self-contained method yields the ordinary upper bound $M(t)\le 2^{t+1024\lfloor t^{1/3}\rfloor}+1$ for all $t\ge 3$, improving to $140\lfloor t^{1/3}\rfloor$ for $t\ge 2^{120}$. For ordered $p$-cups and $q$-caps of width $s$ with $2\le p,q\le t$, we show that $2^{33}t^3 s\binom{p+q-4}{p-2}$ elements suffice, pinning the symmetric cup-or-cap fraction $\alpha_t^{\mathrm{cc}}$ within a factor $2^{34}t^3$ of the exact $\binom{2t-4}{t-2}^{-1}$ ceiling. On the upper-bound side for $\alpha_t^*$, we construct a five-element substitution showing $\alpha_t^*\le \frac{1}{5(M(t)-1)}$ for all $t\ge 4$ (and $\alpha_t^*\le \frac{1}{2(M(t)-1)}$ and $\alpha_t^*\le \frac{1}{M(t)}$ for all $t\ge 3$), together with a $(2w-1)$-element blow-up proving that the minimum width-$w$ threshold satisfies $M_w(t)\ge (2w-1)(M(t)-1)+1$ for all $t\ge 4$ and $w\ge 1$, hence $\limsup_{N\to\infty} g_t(N)/N \le \frac{1}{2(M(t)-1)}$, where $g_t(N)$ denotes the worst-case maximum common width on $N$ elements. Since $M(t)\ge 2^{t-2}+1$, the leading exponent in $\log_2(1/\alpha_t^*)$ is $1\cdot t$ (matching $\log_2 M(t)$) and the leading exponent in $\log_2(1/\alpha_t^{\mathrm{cc}})$ is $2\cdot t$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+The classical Erd\H{o}s--Szekeres theorem~\cite{ES35} asserts that every sufficiently large finite set of points in the plane in general position contains $t$ points in convex position. Its positive-fraction refinement, initiated by B\'ar\'any and Valtr~\cite{BV98}, asks for the largest fraction $\alpha_t>0$ such that every sufficiently large planar set $P$ contains $t$ pairwise disjoint subsets $P_1,\ldots,P_t$ of size at least $\alpha_t |P|$ such that every transversal $(p_1,\ldots,p_t)\in P_1\times\cdots\times P_t$ is in convex position with the same order type.
+
+Throughout this paper we work purely in the combinatorial abstraction of uniform ordered 3-signotopes~\cite{FW01}, which strictly generalizes planar point sets in general position (after choosing a generic horizontal direction, the orientation signs of all $x$-ordered triples satisfy the four-point monotonicity axiom below). All logarithms are binary unless written $\ln$.
+
+\begin{definition}[Uniform ordered 3-signotopes and separated thick structures]\label{def:sig}
+A \emph{uniform ordered 3-signotope} on a finite linearly ordered set $S$ (identified with $[N]=\{0,\ldots,N-1\}$) assigns a sign $\chi(a,b,c)\in\{+1,-1\}$ to every increasing triple $a<b<c$ such that for every quadruple $a<b<c<d$, the four-term packet
+\[
+  \bigl(\chi(a,b,c),\,\chi(a,b,d),\,\chi(a,c,d),\,\chi(b,c,d)\bigr)
+\]
+changes sign at most once. Extend $\chi$ to all distinct triples by alternation under permutations.
+\begin{enumerate}
+  \item A sequence of elements is a \emph{cup} if all increasing triples have sign $+1$, and a \emph{cap} if all have sign $-1$. Chain lengths count edges unless a number of parts is explicitly stated.
+  \item A list of distinct elements is in \emph{convex position} (a \emph{positive cycle}) if there is a cyclic listing in which every triple in cyclic order has alternating sign $+1$. For $t\ge 3$, let $M(t)$ be the least integer $N$ such that every uniform ordered 3-signotope on $N$ elements contains a convex $t$-subset.
+  \item Subsets $P_1,\ldots,P_t\subseteq S$ are \emph{physically separated} (or simply \emph{separated}) if their intervals in the ground order are pairwise disjoint, and they have \emph{width} $s$ if $|P_i|\ge s$ for every $i$. A \emph{transversal} picks one element from each $P_i$.
+  \item Separated parts $P_1<\cdots<P_t$ form a \emph{$p$-part cup} (respectively \emph{$q$-part cap}) if every transversal is a cup (respectively cap), with $p$ (respectively $q$) parts.
+  \item Separated parts $P_1,\ldots,P_t$ have \emph{common convex type} if there is a single cyclic listing of the parts such that every transversal forms a positive cycle in that cyclic order.
+  \item For $t\ge 3$ and $w\ge 1$, let $M_w(t)$ be the least integer $N$ forcing $t$ separated parts of width $w$ in common convex type. For $N\ge 1$, let $g_t(N)$ be the largest integer $s\ge 0$ guaranteed across all 3-signotopes on $N$ elements. Set
+  \[
+    \alpha_t^* := \sup\bigl\{\alpha>0 : g_t(N)\ge \alpha N \text{ for all } N\ge M(t)\bigr\}.
+  \]
+  Similarly, let $\alpha_t^{\mathrm{cc}}$ be the supremum of fractions $\alpha>0$ such that every 3-signotope on $N\ge \binom{2t-4}{t-2}+1$ elements contains a separated $t$-part cup or $t$-part cap of width at least $\alpha N$.
+\end{enumerate}
+\end{definition}
+
+When a bound is proved for uniform ordered 3-signotopes, it holds immediately for planar point sets in general position (with the exact same constants). Note that in the definition of $\alpha_t^*$, taking a single convex $t$-subset shows $g_t(N)\ge 1$ for all $N\ge M(t)$. For $p,q\ge 2$, write
+\[
+  C(p,q) := \binom{p+q-4}{p-2}.
+\]
+
+Our main results determine the exact leading exponents in both $\log_2(1/\alpha_t^*)$ and $\log_2(1/\alpha_t^{\mathrm{cc}})$, sharpen the best constant-factor ceilings on $\alpha_t^*$ and $\limsup_{N\to\infty} g_t(N)/N$, and give a completely self-contained cube-root upper bound for $M(t)$.
+
+\begin{theorem}[Direct thick cup-or-cap theorem]\label{thm:direct}
+For all integers $t\ge 3$, $2\le p,q\le t$, and $s\ge 1$, every uniform ordered 3-signotope on at least
+\[
+  2^{33} t^3 s \, C(p,q) = 2^{33} t^3 s \binom{p+q-4}{p-2}
+\]
+elements contains a separated $p$-part cup or $q$-part cap of width $s$. Consequently, for all $t\ge 3$,
+\begin{equation}\label{eq:cc-pin}
+  \log_2 \binom{2t-4}{t-2} \le \log_2(1/\alpha_t^{\mathrm{cc}}) \le \log_2 \binom{2t-4}{t-2} + 34 + 3\log_2 t.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Positive-fraction Erd\H{o}s--Szekeres theorem]\label{thm:posfrac}
+For all integers $t\ge 3$ and $s\ge 1$, every uniform ordered 3-signotope on $N$ elements with no $t$ separated parts of width $s$ in common convex type satisfies
+\begin{equation}\label{eq:thick-all}
+  N \le 2^{29} t^4 s \, 2^{t + 1024\lfloor t^{1/3}\rfloor}.
+\end{equation}
+For all $t\ge 2^{120}$ and $s\ge 1$, the constant $1024$ may be replaced by $172$. Consequently, for every $t\ge 3$ and every $N\ge M(t)$, every uniform ordered 3-signotope on $N$ elements contains $t$ separated parts of common convex type of width $s\ge 1$ satisfying
+\[
+  N \le 2^{t + 1024\lfloor t^{1/3}\rfloor + 30 + 4\lceil\log_2 t\rceil}\, s,
+\]
+so that
+\begin{equation}\label{eq:alpha-bounds}
+  t - 2 \le \log_2(M(t)-1) \le \log_2(1/\alpha_t^*) \le t + 1024\lfloor t^{1/3}\rfloor + 30 + 4\lceil\log_2 t\rceil.
+\end{equation}
+In particular, $\alpha_t^* = M(t)^{-1-o(1)}$ with an explicit $O(t^{1/3})$ exponent loss.
+\end{theorem}
+
+\begin{theorem}[Self-contained ordinary threshold bound]\label{thm:ordinary}
+For every integer $t\ge 3$,
+\begin{equation}\label{eq:ord-all}
+  2^{t-2} + 1 \le M(t) \le 2^{t + 1024\lfloor t^{1/3}\rfloor} + 1.
+\end{equation}
+For every integer $t\ge 2^{120}$, the constant $1024$ may be replaced by $140$.
+\end{theorem}
+
+\begin{theorem}[Constant-factor ceilings]\label{thm:ceilings}
+For uniform ordered 3-signotopes:
+\begin{enumerate}
+  \item For every $t\ge 3$, there exist uniform ordered 3-signotopes on $M(t)$ elements and on $2(M(t)-1)$ elements containing no $t$ separated parts of width $2$ in common convex type. Thus $\alpha_t^*\le \frac{1}{M(t)}$ and $\alpha_t^*\le \frac{1}{2(M(t)-1)}$.
+  \item For every $t\ge 4$, there exists a uniform ordered 3-signotope on $5(M(t)-1)$ elements containing no $t$ separated parts of width $2$ in common convex type. Hence
+  \begin{equation}\label{eq:ceil-5}
+    \alpha_t^* \le \frac{1}{5(M(t)-1)},
+  \end{equation}
+  sharpening the lower side of~\eqref{eq:alpha-bounds} to $t - 2 + \log_2 5 \le \log_2(5(M(t)-1)) \le \log_2(1/\alpha_t^*)$.
+  \item For every $t\ge 4$ and $w\ge 1$, there exists a uniform ordered 3-signotope on $(2w-1)(M(t)-1)$ elements containing no $t$ separated parts of width $w$ in common convex type. Hence $M_w(t)\ge (2w-1)(M(t)-1)+1$, $\alpha_t^*\le \frac{1}{3(M(t)-1)}$ (at $w=2$), and
+  \begin{equation}\label{eq:ceil-limsup}
+    \limsup_{N\to\infty} \frac{g_t(N)}{N} \le \frac{1}{2(M(t)-1)}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of positive-fraction Erd\H{o}s--Szekeres lower bounds on $\alpha_t^*$ (common convex type) and $\alpha_t^{\mathrm{cc}}$ (cup or cap).}
+\label{tab:comparison}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Setting & $\log_2(1/\alpha)$ bound & Notes \\
+\midrule
+B\'ar\'any--Valtr (1998)~\cite{BV98} & $\mathbb{R}^2$ & $2^{O(t)}$ & Same-Type Lemma \\
+P\'or--Valtr (2002)~\cite{PV02,Suk17} & $\mathbb{R}^2$ & $32t$ & With $t-1$ anchor spikes \\
+Fox--Pach--Suk (2015)~\cite{FPS15} & $\mathbb{R}^2$ & $O(t\,2^t)$ & Semi-algebraic regularity \\
+Bukh--Vasileuski (2024)~\cite{BV24} & $\mathbb{R}^2$ & $5t + o(t)$ & $2^{-400}M(t)^{-5}$ via Same-Type \\
+Theorem~\ref{thm:direct} ($\alpha_t^{\mathrm{cc}}$) & 3-signotopes & $2t + \tfrac52\log_2 t + O(1)$ & Within $2^{34}t^3$ of $\binom{2t-4}{t-2}$ \\
+Theorem~\ref{thm:posfrac} ($\alpha_t^*$) & 3-signotopes & $t + 1024\lfloor t^{1/3}\rfloor + O(\log t)$ & $172\lfloor t^{1/3}\rfloor$ for $t\ge 2^{120}$ \\
+Theorem~\ref{thm:ceilings} (lower) & 3-signotopes & $\ge t - 2 + \log_2 5$ ($t\ge 4$) & $\limsup g_t/N \le \frac{1}{2(M(t)-1)}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:comparison} summarizes the improvement over previous bounds. We note three points of context. First, P\'or and Valtr~\cite{PV02} (in the form cited by Suk~\cite[Theorem~2.4]{Suk17}) additionally obtain a $t$-cup or $t$-cap anchor together with $t-1$ spikes of size at least $N/2^{32t}$ in $\mathbb{R}^2$, whereas Theorem~\ref{thm:direct} produces $t$ separated equal-sized parts forming a cup or cap without specifying an extra anchor; by setting $t=2j+1$ and taking odd parts as anchors, Theorem~\ref{thm:direct} also gives a $(j+1)$-element cup or cap together with $j$ simultaneous adjacent pockets at exponent $4j+O(\log j)$. Second, the classical spike-product approach of Pach--Solymosi~\cite{PS98} and Holmsen--Mojarrad--Pach--Tardos (HMPT)~\cite{HMPT20} gives $M(t)\le 2^{t+(8\sqrt{2}/3+o(1))\sqrt{t\log t}}$ for 3-signotopes, while the recent preprint of Hu, Shao, and Shen~\cite{HSS26a} obtained a planar bound of the form $2^{n+O(n^{1/3})}$ with an unspecified constant, and their subsequent preprint~\cite{HSS26b} proposes a planar bound $2^{n+O(\log n)}$ (with an ineffective constant). Theorem~\ref{thm:ordinary} establishes an explicit constant $1024$ for all $t\ge 3$ and $140$ for $t\ge 2^{120}$ entirely inside abstract 3-signotopes. Third, the subleading gap between $\frac{1}{5(M(t)-1)}$ (or $\frac{1}{2(M(t)-1)}$ asymptotically) and $2^{-172 t^{1/3}-O(\log t)}$, as well as the optimal polynomial factor in Theorem~\ref{thm:direct}, remain open. (A companion 1D sequence theorem of Suk and Zeng~\cite{SZ24} treats two-uniform pair colorings rather than three-uniform signotopes.)
+
+\subsection*{Proof overview}
+The proof has five self-contained ingredients.
+\begin{enumerate}
+  \item \emph{Sweep orderings and depth (Section~\ref{sec:sweep}).} We represent any uniform ordered 3-signotope by a pairwise crossing order (a wire diagram) and prove that at most $64td$ labels fail to have $d$ wires on each side at every cut when no $t$-part cup or cap of width $w\le d$ exists.
+  \item \emph{Earliest-completion block induction (Section~\ref{sec:direct}).} To prove Theorem~\ref{thm:direct}, we induct on $(p,q)$ over coarsened consecutive blocks by repeatedly choosing a boosted $(p-1)$-cup whose terminal part ends earliest and marking a single deep label in its last quarter. Any resulting $(q-1)$-cap on marked labels yields an overlap contradicting earliest completion. Because only a single label is marked per step, the induction pays the Pascal binomial $\binom{p+q-4}{p-2}$ linearly rather than quadratically.
+  \item \emph{Weak thick ranks and common-mark multiplicity (Section~\ref{sec:marks}).} Defining $C_x(\theta)$ and $D_x(\theta)$ as maximum lengths of cups and caps of width $w$ ending at a singleton tip $x$ yields monotone sign walks obeying weak transport $C_x(T_{xy})\le C_y(T_{xy})$ and $D_x(T_{xy})\le D_y(T_{xy})$. Although individual paths can coincide (for instance, the first $2w-1$ labels share the empty ideal), an arrow-path mark ordering, a linear two-order chunking lemma, and a three-group constant-sign lemma yield a multiplicity bound $G_0 2^{100k}\prod_{\ell=1}^k \binom{d_\ell+e_\ell+6}{d_\ell+3}$ with only a \emph{single} factor of the width $w$.
+  \item \emph{Adaptive-time energy and height exits (Section~\ref{sec:energy}).} Using a shifted-binomial moment bound over the common-mark count, we prove an energy bound holding simultaneously at all adaptive integer times $0=u_0<\cdots<u_k\le m$, encode walks by successive $h$-height exits and greedy steep-interval flags, and obtain a strict domination inequality $d+e\le R$ for two walks sharing an augmented record.
+  \item \emph{Two-secant contraction and sharp ceilings (Sections~\ref{sec:contract} and~\ref{sec:ceilings}).} Fixing both secant vertices $(C_x,D_x)=(i,j)$ and $(C_y,D_y)=(i',j')$ on a constant submatrix via a two-anchor lemma, we pair a left-hand bound with a right-hand bound combining the receiving vertex $i'$ and a skip-$V$ extra-unit argument yielding $D_z(\theta)\ge j+1$. Thus the combined right-hand loss is bounded by $\min(d,R)+\min(e,R)\le R$, giving $E_{\mathrm{next}}\le 0.81 E$ and proving Theorems~\ref{thm:posfrac} and~\ref{thm:ordinary}. Section~\ref{sec:ceilings} proves Theorem~\ref{thm:ceilings} via elementary substitutions.
+\end{enumerate}
+
+Section~\ref{sec:formal} records the exact correspondence with the verified formalization and deterministic arithmetic replay script.
+
+\section{Sweep Orderings, Depth, and Replacement}\label{sec:sweep}
+
+\begin{lemma}[Crossing times and wire diagram]\label{lem:sweep}
+Every uniform ordered 3-signotope on $[N]$ admits distinct real times $T_{ab}=T_{ba}$ for unordered pairs $\{a,b\}\subseteq [N]$ such that for every triple $a<b<c$,
+\[
+  T_{ab}<T_{ac}<T_{bc} \quad\text{if }\chi(a,b,c)=+1,
+  \qquad
+  T_{bc}<T_{ac}<T_{ab} \quad\text{if }\chi(a,b,c)=-1.
+\]
+Restricting these times to any subset satisfies the same inequalities.
+\end{lemma}
+
+\begin{proof}
+Induct on $N$, starting trivially for $N\le 2$. Given times on $[N-1]$, classify each old pair $ij$ ($i<j<N$) as \emph{early} if $\chi(i,j,N)=+1$ and \emph{late} if $\chi(i,j,N)=-1$. For any old triple $i<j<k$, the packet $(ijk,ijN,ikN,jkN)$ changes sign at most once. If $\chi(i,j,k)=+1$, then $(ijN,ikN,jkN)$ consists of $+$ signs followed by $-$ signs, so in the inductive order $ij<ik<jk$ all early pairs precede all late pairs. If $\chi(i,j,k)=-1$, then $(jkN,ikN,ijN)$ consists of $+$ signs followed by $-$ signs, so again all early pairs precede all late pairs in the inductive order $jk<ik<ij$. Retain the inductive order inside each class, placing all early pairs before all late pairs. Between the two classes insert the pairs $(i,N)$, ordering $(i,N)$ before $(j,N)$ for $i<j$ precisely when $\chi(i,j,N)=+1$. This relation has no directed triangle: for $i<j<k$, the three entries $(ijN,ikN,jkN)$ of the packet $(ijk,ijN,ikN,jkN)$ cannot be $(+,-,+)$ or $(-,+,-)$, so it is transitive and extends to a linear order. On any $i<j<N$, the early case gives $T_{ij}<T_{iN}<T_{jN}$ and the late case gives $T_{jN}<T_{iN}<T_{ij}$.
+\end{proof}
+
+Starting at time $-\infty$ with smaller labels above larger labels and exchanging each pair at its time $T_{ab}$ produces a wire diagram: on every triple the prescribed pair sequence is either $(ab,ac,bc)$ or $(bc,ac,ab)$, so every pair is adjacent when it exchanges. Call the moving labels \emph{wires}. For $a<b<c$, $\chi(a,b,c)=+1$ holds if and only if $c$ lies below the $ab$ crossing, equivalently $b$ lies above the $ac$ crossing, equivalently $a$ lies below the $bc$ crossing. A \emph{generic cut} is a time distinct from all crossing times. Reversing both time and vertical order negates all signs. Throughout Sections~\ref{sec:sweep}--\ref{sec:direct}, we fix one assignment of times $T_{ab}$ on the ambient set and reuse its restriction on every subset.
+
+We also recall that consecutive triples determine chains: if $x_0<x_1<\cdots<x_k$ has $\chi(x_{i-1},x_i,x_{i+1})=+1$ for all $1\le i<k$, then every triple $x_a<x_b<x_c$ is positive. Indeed, induct on $k$: triples omitting $x_0$ or $x_k$ follow by induction, and for $0<b<k$ choose another interior vertex $b'\ne b$; the packet on $\{x_0,x_b,x_{b'},x_k\}$ has positive first and last entries by induction, forcing both middle entries positive. Negation handles caps, and the same argument applies transversal by transversal.
+
+\begin{lemma}[Shallow-label bound]\label{lem:depth}
+Let $t\ge 3$ and $w\ge 1$. Suppose a uniform ordered 3-signotope contains no separated $t$-part cup or $t$-part cap of width $w$. Set $D:=64t$. In any restriction $W$ and for any integer $d\ge w$, call a label $x\in W$ \emph{$d$-deep in $W$} if at every generic cut there are at least $d$ wires of $W$ strictly above $x$ and at least $d$ strictly below $x$. Fewer than $Dd$ labels of $W$ fail to be $d$-deep in $W$.
+\end{lemma}
+
+\begin{proof}
+We show fewer than $32td$ labels ever have fewer than $d$ wires of $W$ strictly above them; sign reversal handles the lower side. Suppose for contradiction that at least $(4t-1)\cdot 8d < 32td$ such labels exist. List that many in physical order and partition them into $2t$ groups $G_1,\ldots,G_{2t}$ alternating with $2t-1$ gaps $J_1,\ldots,J_{2t-1}$, each of size $8d$. For each selected label $y$, fix a generic cut $d_y$ where the set $E(y)\subseteq W$ of wires strictly above $y$ has size $|E(y)|<d$.
+
+Pick one anchor $p_j\in J_j$ independently and uniformly for each $1\le j\le 2t-1$. Delete a group member $y\in G_i$ if either $p_j\in E(y)$ for some $j$, or $y\in E(p_j)$ for some $j$. For fixed $y$, the first event has probability at most $\sum_j |E(y)\cap J_j|/(8d) < d/(8d) = 1/8$ because the gaps are pairwise disjoint; summed over all $16td$ group members, its expectation is less than $2td$. For each fixed $j$, the second event deletes at most $|E(p_j)|<d$ labels, so summed over all $2t-1$ gaps it deletes fewer than $(2t-1)d$ labels. Hence some choice of anchors leaves fewer than $(4t-1)d$ deleted group members in total. A group retains fewer than $d$ members only if more than $7d$ of its members are deleted, so fewer than $(4t-1)/7 < t$ groups are spoiled. Therefore at least $t$ groups $G_{i_1}<\cdots<G_{i_t}$ retain at least $d\ge w$ members each.
+
+For each $1\le r\le t-1$, select one anchor $q_r$ from a gap strictly between $G_{i_r}$ and $G_{i_{r+1}}$. For any choice $y_r\in G_{i_r}$ of surviving members, every adjacent pair $y_r<q_r$ satisfies $q_r\notin E(y_r)$ (so $q_r$ lies below $y_r$ at $d_{y_r}$, giving $d_{y_r}<T_{y_rq_r}$) and $y_r\notin E(q_r)$ (so $y_r$ lies below $q_r$ at $d_{q_r}$, giving $T_{y_rq_r}<d_{q_r}$). Symmetrically, $d_{q_r}<T_{q_ry_{r+1}}<d_{y_{r+1}}$. Thus every consecutive triple in $(y_1,q_1,y_2,\ldots,q_{t-1},y_t)$ satisfies the positive crossing order, so the whole sequence is a cup. Restricting to $(y_1,\ldots,y_t)$ yields a separated $t$-part cup of width at least $w$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Replacement and exterior tests]\label{lem:replace}
+Let $h\ge 1$ and suppose $x\in W$ is $2h$-deep in $W$.
+\begin{enumerate}
+  \item For either side (above or below), there exists a generic cut $f$ at which at least $h$ labels of $W$ smaller than $x$ and at least $h$ labels of $W$ larger than $x$ lie strictly on that side of $x$. The smaller $h$-set stays strictly on that side of $x$ at all times $t\le f$, and the larger $h$-set stays strictly on that side at all times $t\ge f$.
+  \item If $R<P<W$ and $\chi(r,p,x)=+1$ for all $r\in R,p\in P$, then there exist $P'\subseteq P$ with $|P'|\ge |P|/2$ and $U\subseteq W$ with $|U|=h$ such that $\chi(r,p,u)=+1$ for all $r\in R,p\in P',u\in U$.
+  \item If $x<Q<S$ and $\chi(x,q,z)=-1$ for all $q\in Q,z\in S$ (here $W$ may overlap or extend beyond $Q$ and $S$), then there exist $Q'\subseteq Q$ with $|Q'|\ge |Q|/2$ and $U\subseteq W$ with $|U|=h$ such that every $u\in U$ with $u<\min Q'$ satisfies $\chi(u,q,z)=-1$ for all $q\in Q',z\in S$; in fact, setting $e_q:=\max_{z\in S}T_{qz}$, every $u\in U$ lies strictly above $x$ at every time $e_q$ for $q\in Q'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), consider the below side. As time sweeps from $-\infty$ to $+\infty$, the number of labels of $W$ smaller than $x$ lying strictly below $x$ increases from $0$ in steps of $1$ (each wire crosses $x$ exactly once, from above to below if smaller than $x$, and from below to above if larger). At the first generic cut $f$ where $h$ smaller labels lie below $x$, there are at least $2h$ labels of $W$ below $x$ in total by $2h$-depth, so at least $h$ larger labels also lie below $x$. Those smaller labels crossed $x$ before $f$ and stay below $x$ for all $t\ge f$, while those larger labels cross $x$ after $f$ and stay below $x$ for all $t\le f$. Reversing time and vertical order gives the above side: smaller labels stay above for $t\le f$, and larger labels stay above for $t\ge f$. In either case, one $h$-set works at all times $\le f$ and the other at all times $\ge f$.
+
+For~(2), put $t_p:=\max_{r\in R}T_{rp}$ for each $p\in P$. Since $r<p<x$ and $\chi(r,p,x)=+1$, wire $x$ lies strictly below the $rp$ crossing at $T_{rp}$, and since $T_{rp}\le t_p$ and $p<x$, wire $x$ lies strictly below $p$ at $t_p$. Choose $f$ for the below side from~(1), avoiding all crossing times. At least half of the values $t_p$ lie on one side of $f$ (either all $<f$ or all $>f$), giving $P'\subseteq P$ with $|P'|\ge |P|/2$. Picking the corresponding $h$-set $U\subseteq W$ lying strictly below $x$ at all those $t_p$, every $u\in U$ lies strictly below $p$ at $t_p$ (so $T_{pu}>t_p\ge T_{rp}$), and since $r<p<u$ this forces $\chi(r,p,u)=+1$ for all $r\in R$.
+
+For~(3), at $e_q=T_{qz^*}$ ($z^*\in S$), since $x<q<z^*$ and $\chi(x,q,z^*)=-1$, we have $T_{qz^*}<T_{xz^*}<T_{xq}$, so wire $x$ lies strictly above $q$ (and strictly above $z^*$) at $e_q$. Choose $f$ for the above side from~(1), avoiding all crossing times, and retain the half $Q'\subseteq Q$ whose times $e_q$ lie on one side of $f$, together with the corresponding $h$-set $U\subseteq W$ lying strictly above $x$ at all $e_q$ ($q\in Q'$). Note that $u\in U$ cannot equal $q$ or $z^*$ because $x$ lies strictly above both at $e_q$. For any $u\in U$ with $u<q$, wire $u$ lies strictly above $q$ at $e_q$, so $T_{uq}>e_q\ge T_{qz}$ for all $z\in S$; since $u<q<z$, this forces $\chi(u,q,z)=-1$.
+\end{proof}
+
+\section{Direct Thick Cup-or-Cap Theorem (Proof of Theorem~\ref{thm:direct})}\label{sec:direct}
+
+Fix integers $t\ge 3$ and $w\ge 1$, and assume our uniform ordered 3-signotope contains no separated $t$-part cup or $t$-part cap of width $w$. Define
+\begin{equation}\label{eq:direct-params}
+  D := 64t, \quad L := 32w, \quad H := 8L, \quad F := 2^{18} t w, \quad G_0 := 2^{29} t^3 w, \quad \varepsilon := \frac{1}{16t}.
+\end{equation}
+Note that $F/4 = 2^{16}tw > 2^{15}tw = 2DH$ and $2DF = 2^{25}t^2w = \varepsilon G_0$.
+
+Given an integer $R\ge 2G_0$, suppose the current ground set is partitioned into consecutive physical intervals (\emph{blocks}), each of size at most $R$. Distinct parts of a chain are \emph{block-separated} if they occupy strictly successive sets of blocks (every block meeting an earlier part precedes every block meeting a later part); blocks may be skipped. A $p$-part cup is \emph{boosted} if its last part has size $F$, its penultimate part has size $L$, and all earlier parts have size $w$. A $q$-part cap is \emph{boosted} if its first part has size $F$, its second part has size $L$, and all later parts have size $w$. (Surplus elements in any part may always be discarded.)
+
+We also allow an optional \emph{boundary-edge relation} $\mathcal{R}$ on pairs of elements in distinct blocks: when imposed, the first edge of every candidate cup (every pair $(u,v)$ with $u$ in part $0$ and $v$ in part $1$) and the last edge of every candidate cap (every pair $(u,v)$ with $u$ in the penultimate part and $v$ in the last part) must belong to $\mathcal{R}$.
+
+\begin{proposition}[Block induction step]\label{prop:block-step}
+Assume the ambient 3-signotope has no separated $t$-part cup or cap of width $w$, and let $R\ge 2G_0$. Suppose a subset $S$ of size $n$, partitioned into consecutive blocks of size at most $R$, avoids both a boosted block-separated $p$-part cup and a boosted block-separated $q$-part cap (either both untested with $p,q\ge 3$, or both subject to a fixed boundary-edge relation $\mathcal{R}$ with $p,q\ge 4$). Then $S$ contains two disjoint subsets $S_1,S_2$ (inheriting the induced block partition of a coarsening of $S$'s blocks, still of maximum size at most $R$) such that $S_1$ avoids the $(p-1,q)$ targets, $S_2$ avoids the $(p,q-1)$ targets (with the same $\mathcal{R}$ if imposed), and
+\begin{equation}\label{eq:block-rec}
+  (1-\varepsilon)(n + 2G_0) \le (|S_1| + 2G_0) + (|S_2| + 2G_0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Greedily merge consecutive blocks without cutting any block, starting a new coarsened block whenever adding the next old block would push the size above $R$. Keep even a short final block. Every adjacent pair of coarsened blocks has combined size strictly greater than $R$, so there are at most $2n/R + 1 \le n/G_0 + 1$ coarsened blocks. Inside each coarsened block, retain only those elements that are $2F$-deep in that block; by Lemma~\ref{lem:depth}, each block loses fewer than $2DF = \varepsilon G_0$ elements. Let $V\subseteq S$ be the union of all retained elements. Then
+\[
+  |V| \ge n - \Bigl(\frac{n}{G_0}+1\Bigr)\varepsilon G_0 = (1-\varepsilon)n - \varepsilon G_0 \ge (1-\varepsilon)n - G_0.
+\]
+All block comparisons below refer to these coarsened blocks; restricting them to any subset of $V$ keeps every block size at most $R$.
+
+\emph{Claim (joining two chains).} Suppose $V$ contains a block-separated cup prefix of $p-2$ parts ending in $P$ (with preceding part $A$ if $p\ge 4$), a block-separated cap suffix of $q-2$ parts starting in $Q$ (with following part $B$ if $q\ge 4$), and a subset $U\subseteq V$ of size $H$ lying in blocks strictly between $P$ and $Q$, such that $|P|,|Q|\ge L/2$, all other parts have size $w$, the optional relation $\mathcal{R}$ holds on the first cup edge and last cap edge (when imposed, $p,q\ge 4$ ensures both edges remain present), and
+\begin{equation}\label{eq:join-hyp}
+  \chi(a,p',u) = +1 \quad\text{and}\quad \chi(u,q',b) = -1
+\end{equation}
+for all $a\in A$, $p'\in P$, $u\in U$, $q'\in Q$, $b\in B$ (omitting a condition if $A$ or $B$ is absent). Then $S$ contains a boosted block-separated $p$-part cup or $q$-part cap satisfying $\mathcal{R}$ if imposed.
+
+\emph{Proof of Claim.} Trim $P$ and $Q$ to size $L/2$. Suppose at least half of all triples in $P\times U\times Q$ have sign $+1$. Choose $z\in Q$ such that at least half of $P\times U$ gives $\chi(p',u,z)=+1$. Then at least $|U|/4$ elements $u\in U$ have at least $|P|/4$ elements $p'\in P$ with $\chi(p',u,z)=+1$ (otherwise the positive fraction would be at most $1/4 + (3/4)(1/4) = 7/16 < 1/2$). For $p'<u<z$, $\chi(p',u,z)=+1$ is equivalent to $T_{p'z}<T_{uz}$, so these $u$ share the first $\lceil |P|/4\rceil \ge L/8$ elements $P_1\subseteq P$ in increasing order of $T_{p'z}$. Choose a subset $U_1\subseteq U$ of size $\lceil |U|/4\rceil = H/4 = 2L$ with this property. Since $z$ is $2F$-deep in its coarsened block $B_z\subseteq S$, applying Lemma~\ref{lem:replace} with $h=F$ (the exterior test on two separated sets $P_1<U_1$ outside $B_z$, choosing the below side of $z$ so all crossings $(p',u)$ lie on one side of $f$) replaces $z$ by $F$ elements $Z\subseteq B_z$ while retaining at least $|P_1|/2 \ge L/16 = 2w \ge w$ elements of $P_1$ and at least $|U_1|/2 = L$ elements of $U_1$, all with $\chi(p',u,z')=+1$. Together with the cup prefix (using~\eqref{eq:join-hyp} on $A,P,U$ when $A$ is present), this forms a boosted block-separated $p$-part cup (only the terminal part leaves $V$, staying inside its own coarsened block $B_z$). Note that in the tested case ($p\ge 4$), the first edge of the cup lies inside the unchanged prefix.
+
+If instead more than half of $P\times U\times Q$ have sign $-1$, choose $p_0\in P$ with at least half of $U\times Q$ negative, find $U_1\subseteq U$ of size $H/4=2L$ and $Q_1\subseteq Q$ of size $\lceil |Q|/4\rceil\ge L/8$ (the first elements of $Q$ in increasing order of $T_{p_0q'}$, since $\chi(p_0,u,q')=-1$ is equivalent to $T_{p_0q'}<T_{p_0u}$), and expand $p_0$ to $F$ elements inside its coarsened block using Lemma~\ref{lem:replace}. This retains at least $L$ elements of $U_1$ and $w$ elements of $Q_1$, forming a boosted block-separated $q$-part cap (with the last edge unchanged when $q\ge 4$). This proves the Claim.
+
+\emph{Earliest-completion marking.} Start with all elements of $V$ unmarked. While there exists a boosted block-separated $(p-1)$-part cup wholly contained in the unmarked subset of $V$ (satisfying $\mathcal{R}$ if imposed), choose one, ending in $\ldots,A,P,T$ with $|P|=L$ and $|T|=F$ (where $A$ is absent if $p=3$), that \emph{minimizes $\max T$} in the physical order. Because $|T|=F$ and fewer than $2DH < F/4$ elements of $T$ fail to be $2H$-deep in $T$ by Lemma~\ref{lem:depth}, the last quarter of $T$ (the $\lfloor F/4\rfloor = F/4$ physically largest elements of $T$) contains at least one element $x$ that is $2H$-deep in $T$. Mark this single element $x$, record the entire witnessing cup (denoting its final three parts by $A_x,P_x,T_x$), and repeat.
+
+Let $S_1\subseteq V$ be the set of elements remaining unmarked when the process terminates, and let $S_2 = V\setminus S_1$ be the set of marked elements. Then $|S_1|+|S_2| = |V| \ge (1-\varepsilon)n - G_0$, giving
+\[
+  (|S_1|+2G_0)+(|S_2|+2G_0) \ge (1-\varepsilon)n + 3G_0 > (1-\varepsilon)(n+2G_0).
+\]
+By termination, $S_1$ contains no boosted block-separated $(p-1)$-part cup (satisfying $\mathcal{R}$), and by assumption $S_1\subseteq S$ contains no boosted $q$-part cap. Also $S_2\subseteq S$ contains no boosted $p$-part cup. It remains to show that $S_2$ contains no boosted block-separated $(q-1)$-part cap (satisfying $\mathcal{R}$).
+
+Suppose for contradiction that $S_2$ contains such a cap $Y,Q,B,\ldots$ with $|Y|=F$, $|Q|=L$ (and $B$ absent if $q=3$). Let $x:=\min Y$. Since $|Y|=F>2DH$, Lemma~\ref{lem:depth} provides $y\in Y$ that is $2H$-deep in $Y$; as $x$ is initially the top wire of $Y$ and only $2H$-deep wires are eligible, $x<y$. (For $x$ and $y$, let $A_x,P_x,T_x$ and $A_y,P_y,T_y$ be the parts recorded when $x$ and $y$ were marked.) We derive a contradiction to the assumption that no parent output exists (hence no configuration satisfying~\eqref{eq:join-hyp} exists).
+
+\begin{enumerate}
+  \item \emph{$T_y$ lies in blocks strictly after the block of $x$.} Suppose instead that the last block of $P_y$ strictly precedes the block of $x$ (hence strictly precedes every block of $Y$). If $A_y$ is present, apply Lemma~\ref{lem:replace}(2) to $A_y<P_y<Y$ at the $2H$-deep element $y\in Y$ (with $h=H$) to obtain $P_y'\subseteq P_y$ of size at least $L/2$ and $U\subseteq Y$ of size $H$ satisfying $\chi(a,p',u)=+1$; if $A_y$ is absent, let $P_y'=P_y$ and let $U$ be any $H$ elements of $Y$. Since $U\subseteq Y$, we also have $\chi(u,q',b)=-1$ for all $q'\in Q,b\in B$ (when $B$ is present), and $U$ lies in blocks strictly between $P_y'$ and $Q$. Thus the Claim produces a parent output, a contradiction. Hence the last block of $P_y$ is at or after the block of $x$. Since $T_y$ lies in blocks strictly after $P_y$, every block of $T_y$ lies strictly after the block of $x$. In particular, $\{v\in T_x : v\le x\}$ and $\{v\in T_y : v<y\}$ are disjoint.
+
+  \item \emph{There exists $u\in T_x$ with $u>y$.} If $B$ is absent ($q=3$), the first $H$ elements of $T_x$ lie at or before $x$ (since $x$ is in the last quarter of $T_x$ and $3F/4\ge H$), hence in blocks strictly before $Q$, and satisfy~\eqref{eq:join-hyp} with $P_x$ and $Q$, contradicting the Claim. Otherwise apply Lemma~\ref{lem:replace}(3) to $x<Q<B$ with $W=T_x$ and $h=H$ (recall $x$ is $2H$-deep in $T_x$) to obtain $Q'\subseteq Q$ of size at least $L/2$ and $U\subseteq T_x$ of size $H$ such that every $u\in U$ lies strictly above $x$ at every time $e_q:=\max_{b\in B}T_{qb}$ ($q\in Q'$). If every $u\in U$ satisfied $u\le y$, then $U$ would lie in blocks strictly before $Q'$ and satisfy $\chi(u,q',b)=-1$ by Lemma~\ref{lem:replace}(3) (and $\chi(a,p',u)=+1$ since $U\subseteq T_x$), triggering the Claim. Hence some $u\in U\subseteq T_x$ satisfies $u>y$.
+
+  \item \emph{Fewer than $H$ elements $v\in T_y$ with $v<y$ fail $\chi(a,p',v)=+1$ for some $a\in A_x,p'\in P_x$.} If $A_x$ is absent there are zero failures. Otherwise fix any $v\in T_y$ with $v<y$ for which some $a\in A_x,p'\in P_x$ satisfies $\chi(a,p',v)=-1$. By step~1, $x<v$, so $a<p'<x<v<y<u$. We claim $\chi(v,q',b)=-1$ for all $q'\in Q',b\in B$. Suppose for contradiction that $\chi(v,q',b)=+1$ for some $q'\in Q',b\in B$. Let $e:=e_{q'}$ and $d:=T_{ap'}$. At time $e$, we have $T_{vq'}<T_{q'b}\le e$ (since $v<q'<b$ and $\chi(v,q',b)=+1$), so $v$ lies strictly below $q'$; by step~2, $x$ lies strictly above $q'$ and $u$ lies strictly above $x$, so $u$ lies strictly above $x$, which lies strictly above $v$, at time $e$. At time $d=T_{ap'}$, since $\chi(a,p',v)=-1$ while $\chi(a,p',x)=\chi(a,p',u)=+1$ (as $x,u\in T_x$), wire $v$ lies strictly above the $ap'$ crossing while both $x$ and $u$ lie strictly below it. Comparing $x<v$ at times $e$ and $d$ gives $e<T_{xv}<d$. Comparing $v<u$ at time $d$ (where $v$ is above $u$) gives $d<T_{vu}$, so $e<d<T_{vu}$ and $v$ must still lie above $u$ at time $e$, contradicting that $u$ is above $v$ at $e$. Thus all failing $v\in T_y$ with $v<y$ satisfy $\chi(v,q',b)=-1$ for $Q',B$, lie in blocks strictly between $P_y$ and $Q'$ (since $v<y<\max Y$), and satisfy $\chi(a',p'',v)=+1$ for $A_y,P_y$ (since $v\in T_y$). If at least $H$ failed, the Claim would fire using the prefix of $y$ and suffix from $Q'$. Hence fewer than $H$ fail.
+
+  \item \emph{Contradiction to earliest completion.} Define
+  \[
+    T_{\mathrm{new}} := \{v\in T_x : v\le x\} \cup \{v\in T_y : v<y \text{ and }\chi(a,p',v)=+1\;\forall a\in A_x,p'\in P_x\}.
+  \]
+  The two sets are disjoint by step~1. Because $x$ lies in the last quarter of $T_x$ and $y$ in the last quarter of $T_y$, we have $|\{v\in T_x:v\le x\}|\ge 3F/4$ and $|\{v\in T_y:v<y\}|\ge 3F/4$. By step~3, $|T_{\mathrm{new}}|\ge 3F/2 - H > F$. Trim $T_{\mathrm{new}}$ to size $F$ and pair it with the prefix of $x$'s recorded cup through $P_x$. Every element of $T_{\mathrm{new}}$ lies in a block strictly after $P_x$ (for $v\in T_y$ we have $v>x$), every consecutive triple test holds (using the prefix of $x$ and the definition of $T_{\mathrm{new}}$), and the optional relation $\mathcal{R}$ holds on the first edge (unchanged from $x$'s witness). At the earlier of the two marking steps for $x$ and $y$, the unmarked set contained the unmarked sets at both steps, so this entire witness was wholly unmarked and available. Yet $\max T_{\mathrm{new}} < y$, whereas $\max T_x \ge u > y$ (step~2) and $\max T_y \ge y$ (since $y\in T_y$). This contradicts the minimizing choice at that earlier marking step.
+\end{enumerate}
+
+Hence $S_2$ avoids the $(p,q-1)$ targets, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:direct}]
+Set $w=s$, let $R=2G_0$, and start with singleton blocks (size $1\le R$) and no boundary-edge relation. Suppose a uniform ordered 3-signotope on $n$ elements avoids both a separated $p$-part cup and a separated $q$-part cap of width $s$ (hence avoids any separated $t$-part cup or cap of width $s$, since $p,q\le t$, and avoids boosted targets as well). We prove by induction on $p+q$ that
+\begin{equation}\label{eq:direct-ind}
+  n + 2G_0 \le 8G_0 (1-\varepsilon)^{-(p+q-4)} \binom{p+q-4}{p-2}.
+\end{equation}
+If $p=2$ or $q=2$, then $n<2F+2R$: otherwise take the first $F$ elements, discard the remainder of the last block meeting them (at most $R-1$ elements), and take the next $F$ elements, trimming one of the two parts to $L$ to obtain a boosted $2$-part cup or cap. Since $2F+2R+2G_0 = 2F+6G_0 < 8G_0$,~\eqref{eq:direct-ind} holds. For $p,q\ge 3$, apply Proposition~\ref{prop:block-step} and the inductive hypothesis to $S_1,S_2$; Pascal's identity gives~\eqref{eq:direct-ind}.
+
+Since $p+q-4\le 2t-4 < 2t$, Bernoulli's inequality yields $(1-\varepsilon)^{p+q-4} \ge 1 - 2t/(16t) = 7/8 > 1/2$, so $(1-\varepsilon)^{-(p+q-4)} < 2$. Thus $n < 16G_0 C(p,q) = 2^{33}t^3 s\, C(p,q)$, proving the first statement.
+
+For~\eqref{eq:cc-pin}, take $p=q=t$ and $N\ge C(t,t)+1$. If $N\ge 2^{33}t^3 C(t,t)$, set $s:=\lfloor N/(2^{33}t^3 C(t,t))\rfloor \ge N/(2^{34}t^3 C(t,t))$ and apply the first statement. If $C(t,t)+1\le N < 2^{33}t^3 C(t,t)$, the classical Erd\H{o}s--Szekeres cup-or-cap bound (Proposition~\ref{prop:es-cc} below) yields a singleton $t$-cup or $t$-cap ($s=1 > N/(2^{34}t^3 C(t,t))$). Thus $\alpha_t^{\mathrm{cc}} \ge 2^{-34}t^{-3} C(t,t)^{-1}$. Conversely, substituting consecutive blocks of size $q=s-1$ ($s\ge 2$) into the avoiding 3-signotope $E(t,t)$ of size $C(t,t)$ from Section~\ref{sec:ceilings} produces $(s-1)C(t,t)$ elements with no separated $t$-part cup or cap of width $s$ (the first elements of $t$ separated parts of size $s$ must occupy distinct blocks, giving a forbidden transversal). Letting $s\to\infty$ gives $\alpha_t^{\mathrm{cc}} \le C(t,t)^{-1}$, proving~\eqref{eq:cc-pin}.
+\end{proof}
+
+\section{Weak Thick Ranks, Common Marks, and Multiplicity}\label{sec:marks}
+
+Fix integers $t\ge 3$ and $w\ge 1$, and assume the ambient uniform ordered 3-signotope on $[N]$ contains no separated $t$-part cup or $t$-part cap of width $w$. Keep the parameters $D,L,H,F,G_0,\varepsilon$ from~\eqref{eq:direct-params}.
+
+For each element $x\in [N]$ and each real time $\theta$, define $C_x(\theta)$ to be the maximum edge length $\ell\ge 0$ of a block-free physically separated cup $V_0<\cdots<V_{\ell-1}<\{x\}$ ending at the singleton tip $x$, where $|V_r|\ge w$ for all $0\le r\le \ell-1$ and every last edge satisfies $T_{vx}\le\theta$ for all $v\in V_{\ell-1}$. Define $D_x(\theta)$ analogously for caps with every last edge satisfying $T_{vx}\ge\theta$. (Length $0$ is always permitted.) Note that $C_x(\theta)$ is nondecreasing and $D_x(\theta)$ is nonincreasing in $\theta$. Write $a:=\max_{x,\theta} C_x(\theta)$, $b:=\max_{x,\theta} D_x(\theta)$, and $m:=a+b$. Deleting the singleton tip gives $a,b\le t-1$, so $m\le 2t-2$.
+
+\begin{lemma}[Weak and strict rank transport]\label{lem:transport}
+For every pair $x<y$ with crossing time $e:=T_{xy}$,
+\begin{equation}\label{eq:transport}
+  C_x(e) \le C_y(e) \qquad\text{and}\qquad D_x(e) \le D_y(e).
+\end{equation}
+When $w=1$, both inequalities are strict whenever the term on the left is incremented by appending $y$ (specifically $C_x(e)+1\le C_y(e)$ and $D_x(e)+1\le D_y(e)$).
+\end{lemma}
+
+\begin{proof}
+Consider $C_x(e)\le C_y(e)$; sign reversal yields the second inequality. If $C_x(e)=0$ there is nothing to show. Otherwise take a witnessing cup $V_0<\cdots<V_{\ell-1}<\{x\}$ with $T_{vx}\le e$ for all $v\in V_{\ell-1}$. Since $v<x<y$ and $T_{vx}<T_{xy}=e$ (pair times are distinct), the crossing order forces $\chi(v,x,y)=+1$ and $T_{vx}<T_{vy}<e$. If $\ell\ge 2$, then for every $u\in V_{\ell-2}$ and $v\in V_{\ell-1}$, the packet on $(u,v,x,y)$ has first entry $\chi(u,v,x)=+1$ and last entry $\chi(v,x,y)=+1$, forcing $\chi(u,v,y)=+1$. Replacing the tip $x$ by $y$ therefore gives a valid cup of length $\ell$ ending at $y$ with all last times strictly below $e$, so $C_y(e)\ge \ell$. When $w=1$, keeping $x$ as a singleton part before $y$ gives length $\ell+1$, since $T_{vx}<T_{xy}$ gives $\chi(v,x,y)=+1$ and all last times equal $T_{xy}=e$.
+\end{proof}
+
+\emph{Sign walks.} As $\theta$ increases from $-\infty$ to $+\infty$, the pair $(C_x(\theta),D_x(\theta))$ moves monotonically east and south from $(0,b)$ to $(a,0)$ (after adjoining axis completions to $(0,b)$ and $(a,0)$). At each incoming edge time $\theta=T_{vx}$ ($v<x$), we have both $T_{vx}\le\theta$ and $T_{vx}\ge\theta$, so $C_x$ can rise upon arrival while $D_x$ falls strictly after $\theta$. Completing between successive sampled times by taking departing south steps before arriving east steps gives a monotone lattice path from $(0,b)$ to $(a,0)$ visiting every point $(C_x(\theta),D_x(\theta))$. Parametrize its vertices by integer \emph{time} $u:=i-j+b\in\{0,\ldots,m\}$ and \emph{height} $H_x(u):=i+j-b$ at $(i,j)$, extended linearly to $[0,m]$. Every unit step changes $H_x$ by $\pm 1$, with $H_x(0)=H_x(m)=0$. When $w=1$, Lemma~\ref{lem:transport} implies that distinct elements produce distinct sign walks (at $e=T_{xy}$, the point $(C_y(e),D_y(e))$ lies strictly northeast of $(C_x(e),D_x(e))$, impossible on a single monotone path). When $w>1$, distinct elements can share a walk (for instance, the first $2w-1$ elements always share the empty-ideal segment), which motivates the common-mark multiplicity bound below.
+
+\begin{lemma}[Order for a mark]\label{lem:mark-order}
+Let $Z\subseteq [N]$ be a subset whose ambient sign walks all visit the lattice point $(i,j)$. Then there exists a strict total order $\prec$ on $Z$ such that for every physical pair $x<y$ in $Z$ with crossing time $e:=T_{xy}$,
+\begin{equation}\label{eq:mark-order}
+\begin{aligned}
+  y\prec x \text{ (late, inverted)} &\implies C_y(e)\ge i \text{ and } D_x(e)\le j,\\
+  x\prec y \text{ (early, preserved)} &\implies C_x(e)\le i \text{ and } D_y(e)\ge j.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call a physical pair $p<q$ in $Z$ \emph{forced} if $C_p(T_{pq})>i$ or $D_q(T_{pq})<j$. For each forced pair $p<q$ with time $d:=T_{pq}$, draw a directed arrow $u\to v$ for all $u,v\in Z$ with $p\le u<v\le q$ such that at time $d$, wire $u$ lies on or above the $pq$ crossing and wire $v$ lies on or below it. Define $\prec$ on $Z$ by inverting a physical pair $x<y$ precisely when there is a nonempty increasing directed path $x=v_0\to v_1\to\cdots\to v_r=y$ in $Z$.
+
+To verify transitivity of $\prec$, take any physical triple $a<b<c$ in $Z$. Two consecutive inversions $a\to^* b$ and $b\to^* c$ concatenate to $a\to^* c$, ruling out $c\prec b\prec a\prec c$. Conversely, if $a\to^* c$ exists and $b$ is not a vertex of this path, then some arrow $u\to v$ on the path (generated by a forced pair $p<q$ at time $d$) satisfies $u<b<v$. At time $d$, either $b$ lies on or above the $pq$ crossing (giving the arrow $b\to v$, hence $b\to^* c$) or $b$ lies below it (giving $u\to b$, hence $a\to^* b$). This rules out $a\prec b\prec c\prec a$, so $\prec$ is a strict total order.
+
+For a preserved pair $x<y$, the pair is not forced (else $x\to y$ is an arrow), so $C_x(e)\le i$ and $D_y(e)\ge j$. For an inverted pair $x<y$, follow a path $x=v_0\to\cdots\to v_r=y$ and take the first arrow $u\to v$ with $u$ on or below the $xy$ crossing at time $e$ and $v$ on or above it (such an arrow exists because $v_0=x$ is on the crossing and $v_r=y$ is on it). Let $p<q$ be the forced pair generating $u\to v$ at time $d:=T_{pq}$. Since $u<v$ is on or above at $d$ and on or below at $e$, we have $d\le e$. Since $p\le u$ and $p$ is on or below $u$ at $d\le e$, wire $p$ stays on or below $u$ at $e$, hence on or below $y$ at $e$, giving $T_{py}\le e$. Since $v\le y$ and $v$ is on or above $y$ at $e\ge d$, wire $v$ is on or above $y$ at $d$, and $p$ is on or above $v$ at $d$, giving $d\le T_{py}$. Symmetrically, $x\le u<v\le q$ yields $d\le T_{xq}\le e$. By monotonicity and~\eqref{eq:transport},
+\[
+  C_p(d)\le C_p(T_{py})\le C_y(T_{py})\le C_y(e)
+  \qquad\text{and}\qquad
+  D_x(e)\le D_x(T_{xq})\le D_q(T_{xq})\le D_q(d).
+\]
+If $C_p(d)>i$, then $C_y(e)>i$; since $y$'s walk visits $(i,j)$, this forces $D_y(e)\le j$, and then $D_x(e)\le D_y(e)\le j$ by~\eqref{eq:transport}. If $D_q(d)<j$, then $D_x(e)<j$; since $x$'s walk visits $(i,j)$, this forces $C_x(e)\ge i$, and then $C_y(e)\ge C_x(e)\ge i$. This proves~\eqref{eq:mark-order}.
+\end{proof}
+
+At the initial vertex $(0,b)$, take $\prec$ to be the reverse physical order (every pair is late); at the final vertex $(a,0)$, take physical order (every pair is early).
+
+\begin{corollary}[Interval chain bound]\label{cor:interval-chain}
+Let $(i,j)$ and $(i+d,j-e)$ ($d,e\ge 0$) be consecutive marks visited by all elements of a subset $Z\subseteq [N]$. Consider any separated cup $V_0<\cdots<V_\ell$ in $Z$ of width $w$ whose first edge (between $V_0$ and $V_1$) is late at $(i,j)$ and whose last edge (between $V_{\ell-1}$ and $V_\ell$) is early at $(i+d,j-e)$. Then $\ell\le d+3$. Symmetrically, any separated cap $V_0<\cdots<V_\ell$ in $Z$ of width $w$ whose first edge is early at $(i+d,j-e)$ and whose last edge is late at $(i,j)$ satisfies $\ell\le e+3$.
+\end{corollary}
+
+\begin{proof}
+Suppose $\ell\ge 4$ in the cup case. Pick $x\in V_0$, $y\in V_1$, $u\in V_{\ell-1}$, and $z\in V_\ell$. Since $xy$ is late at $(i,j)$, Lemma~\ref{lem:mark-order} gives $C_y(T_{xy})\ge i$. Take a witnessing cup $W_0<\cdots<W_{i-1}<\{y\}$ of length $i$ with all last times at most $T_{xy}$ (empty if $i=0$). For any $w'\in W_{i-1}$ and $v_2\in V_2$, we have $T_{w'y}\le T_{xy}<T_{yv_2}$ (since $\chi(x,y,v_2)=+1$), so $\chi(w',y,v_2)=+1$. Replacing $y$ by $V_2,\ldots,V_{\ell-2},\{u\}$ (using the packets on $(w'',w',y,v_2)$ and $(w',y,v_2,v_3)$ to verify all consecutive turns) yields a cup of length $i+\ell-3$ ending at singleton $u$ with all earlier parts of width at least $w$ and all last times strictly below $T_{uz}$ (since $\chi(v_{\ell-2},u,z)=+1$). Since $uz$ is early at $(i+d,j-e)$, Lemma~\ref{lem:mark-order} gives $i+\ell-3\le C_u(T_{uz})\le i+d$, so $\ell\le d+3$. Sign reversal proves the cap case.
+\end{proof}
+
+We need two elementary selection lemmas to bound the number of elements visiting a prescribed sequence of marks.
+
+\begin{lemma}[Linear two-order chunking]\label{lem:two-order}
+Let $\prec_1,\prec_2$ be two total orders on a finite set $S$ of size $n$, and let $u,J\ge 1$ be integers. Call $u$-subsets $B_1,\ldots,B_r\subseteq S$ \emph{increasing} if every cross-pair from $B_i$ to $B_{i+1}$ increases in both $\prec_1$ and $\prec_2$. If $S$ contains no $J$ increasing $u$-subsets, then some subset $T'\subseteq S$ of size at least $n/(200J)$ partitions into successive $\prec_1$-intervals (chunks) of size at most $4u$ that are ordered in reverse in $\prec_2$.
+\end{lemma}
+
+\begin{proof}
+If $n=0$ there is nothing to prove. Otherwise assign to each $p\in S$ the maximum number of increasing $u$-subsets lying strictly before $p$ in both orders (allowing $0$). Since this rank takes at most $J$ values, some rank class $C$ has size $h\ge n/J$. The class $C$ contains no three increasing $u$-subsets $B_1,B_2,B_3$: appending $B_2$ to an optimal sequence preceding any $p_1\in B_1$ would give a strictly larger rank at any $p_3\in B_3$.
+
+Index $C$ by $a(p)\in\{1,\ldots,h\}$ in $\prec_1$ order and $z(p)\in\{1,\ldots,h\}$ in the \emph{reverse} of $\prec_2$. For each cut $0\le i\le h$, prefix balance implies
+\[
+  D_i := \#\{p\in C : a(p)\le i<z(p)\} = \#\{p\in C : z(p)\le i<a(p)\},
+\]
+and $|D_{i+1}-D_i|\le 1$ because moving from $i$ to $i+1$ changes each index set by one element. Partition $\{1,\ldots,h\}$ greedily into identical chunks for both $a$ and $z$: after cut $i<h$, take the next $\ell:=\max(u,\lceil D_i/2\rceil)$ positions, truncating at $h$. At every internal cut $j=i+\ell<h$, we have $D_j\le D_i+\ell\le 3\ell$. Hence the sum over $p\in C$ of $|\mathrm{chunk}_z(p)-\mathrm{chunk}_a(p)|$ equals $\sum_{\text{internal }j} 2D_j \le \sum_{\text{internal }j} 6\ell \le 6h$. By Markov's inequality, at least $h/2$ elements have $|\mathrm{chunk}_z(p)-\mathrm{chunk}_a(p)|\le 12$. Among the $25$ signed values $d\in\{-12,\ldots,12\}$, fix one occurring on a subset $T\subseteq C$ of size $|T|\ge h/50$.
+
+In $T$, elements in distinct $a$-chunks have the same order in $z$, hence are reversed in $\prec_2$. Suppose $T$ contained two increasing $u$-subsets $B_1,B_2$ in $(\prec_1,\prec_2)$, meaning $a(b_1)<a(b_2)$ and $z(b_1)>z(b_2)$ for all $b_1\in B_1,b_2\in B_2$. Since $\mathrm{chunk}_z = \mathrm{chunk}_a + d$ on $T$, both $B_1$ and $B_2$ must lie in a single $a$-chunk $(i,j]$ of length $j-i\ge 2u$. Thus $\ell\ge 2u>u$, so $\ell=\lceil D_i/2\rceil$ and $D_i\ge 2\ell-1$. Truncation $j=h<i+\ell$ is impossible since $D_i\le h-i<\ell<2\ell-1$, so $j=i+\ell\le h$. If $d\ge 0$, every $p\in B_1\cup B_2$ satisfies $z(p)>i$, while $\#\{q\in C : a(q)>i+\ell,\, z(q)\le i\}\ge D_i-\ell\ge \ell-1\ge u$, supplying a third increasing $u$-subset after $B_2$ in $C$. If $d<0$, every $p\in B_1\cup B_2$ satisfies $z(p)\le i$, while $\#\{q\in C : a(q)\le i,\, z(q)>i+\ell\}\ge D_i-\ell\ge u$, supplying a third increasing $u$-subset before $B_1$ in $C$. Both contradict the rank property.
+
+Reindex $T$ by $\prec_1$ and the reverse of $\prec_2$. Every cut $i$ in $T$ has crossing count less than $u$, else the two crossing sets give two increasing $u$-subsets in $T$. If $|T|<4u$, take $T'=T$ as one chunk. Otherwise partition $\{1,\ldots,|T|\}$ into full chunks of size $4u$ (covering at least $|T|/2$ positions), retaining in each full chunk only elements whose both indices fall in that chunk. Each full chunk loses fewer than $2u$ elements at its two boundary cuts, so at least $|T|/4 \ge h/200 \ge n/(200J)$ elements survive, and distinct surviving chunks are reversed in $\prec_2$.
+\end{proof}
+
+\begin{lemma}[Three-group constant sign]\label{lem:three-group}
+Let $S_1<S_2<S_3$ be physically separated subsets of a uniform ordered 3-signotope with $|S_r|=M_r\ge 16$ for $r=1,2,3$. There exist subsets $S_r'\subseteq S_r$ with $|S_1'|\ge 2^{-14}M_1$ and $|S_2'|\ge M_2/8$, $|S_3'|\ge M_3/8$ (in particular each retains at least a $2^{-20}$ fraction) such that $\chi(x,y,z)$ is constant on $S_1'\times S_2'\times S_3'$.
+\end{lemma}
+
+\begin{proof}
+For each $x\in S_1$, sort $S_2$ and $S_3$ by increasing time $T_{xv}$. Comparing their medians, at least half of one set precedes at least half of the other at $x$. Fix the majority direction over at least $M_1/2$ elements $x\in S_1$ (by sign reversal assume $S_2$'s lower half precedes $S_3$'s upper half, giving $\chi(x,y,z)=+1$). At each such $x$, choose $y\in S_2$ with rank in $[\lceil M_2/4\rceil,\lceil M_2/2\rceil]$ (at least $M_2/4$ choices) and $z\in S_3$ with rank in the symmetric band from the top (at least $M_3/4$ choices). Averaging over $M_2M_3$ pairs yields a fixed pair $(y,z)$ working for at least $M_1/32$ elements $x\in S_1$.
+
+For each such $x$, record two bin indices: at anchor $y$, the count of $y'\in S_2\setminus\{y\}$ with $T_{yy'}<T_{yx}$ divided by $q_2:=\lfloor M_2/8\rfloor$ (rounded down); and symmetrically at anchor $z$, the count of $z'\in S_3\setminus\{z\}$ with $T_{zz'}<T_{zx}$ divided by $q_3:=\lfloor M_3/8\rfloor$. Since $M_r\ge 16$, each coordinate takes at most $17$ values. Retain the largest joint bin, yielding $S_1'\subseteq S_1$ of size at least $M_1/(32\cdot 17^2) = M_1/9248 > 2^{-14}M_1$. Note that for $x<y',y$ (in either order of $y',y$), the sign equivalence gives $T_{xy'}<T_{xy}\iff T_{yy'}<T_{yx}$ (and similarly for $z',z$). Because prefix sets are nested, taking the common prefix in $S_2\setminus\{y\}$ together with $y$ retains at least $\lceil M_2/4\rceil - \lfloor M_2/8\rfloor \ge M_2/8$ elements $S_2'$, and taking the common suffix in $S_3\setminus\{z\}$ together with $z$ retains at least $M_3/8$ elements $S_3'$, all satisfying $T_{xy'}<T_{xy}<T_{xz}<T_{xz'}$, hence $\chi(x,y',z')=+1$.
+\end{proof}
+
+\begin{proposition}[Common-mark multiplicity bound]\label{prop:common-mark}
+Assume no separated $t$-part cup or cap of width $w$ exists ($t\ge 3,w\ge 1$). Fix $k\ge 1$ consecutive positive-length intervals along the lattice $[0,a]\times[0,b]$ starting at $(0,b)$ and ending at $(a,0)$, with east and south counts $(d_\ell,e_\ell)$ for $1\le \ell\le k$. The number of elements $Z\subseteq [N]$ whose ambient sign walks pass through all $k+1$ vertices is at most
+\begin{equation}\label{eq:common-mark}
+  |Z| \le G_0 \, 2^{100k} \prod_{\ell=1}^k \binom{d_\ell + e_\ell + 6}{d_\ell + 3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We proceed backwards through the intervals, proving by induction on $r\in\{1,\ldots,k\}$ that if a subset $S\subseteq Z$ is partitioned into consecutive blocks of size at most $R$ (with $R\ge 2G_0$) such that every pair of elements in distinct blocks is early at the upper mark of interval $r$, then
+\begin{equation}\label{eq:cm-ind}
+  |S| + 2G_0 \le R\, 2^{94r} \prod_{\ell=1}^r \binom{d_\ell + e_\ell + 6}{d_\ell + 3}.
+\end{equation}
+For $r=k$, take singleton blocks and $R=2G_0$ (all pairs are early at $(a,0)$); since $2\cdot 2^{94k}\le 2^{100k}$,~\eqref{eq:cm-ind} implies~\eqref{eq:common-mark}.
+
+Fix stage $r$ with interval $(d,e)=(d_r,e_r)$ and lower mark $M_{r-1}$. Put $u:=2^{65}R$. Call a pair of elements \emph{late} if it is inverted in the mark order for $M_{r-1}$ (Lemma~\ref{lem:mark-order}), and impose the boundary-edge relation $\mathcal{R}=\{\text{late pairs}\}$. By Corollary~\ref{cor:interval-chain}, $S$ contains no boosted block-separated $(d+5)$-part cup (first edge late) and no boosted block-separated $(e+5)$-part cap (last edge late), since distinct blocks are early at $M_r$. Apply Proposition~\ref{prop:block-step} repeatedly starting from $(p_0,q_0)=(d+5,e+5)$ and stopping at leaves where $\min(p,q)=3$. The recursion depth is at most $(d+2)+(e+2)\le 2t+2 < 2t+10$, so the accumulated factor $(1-\varepsilon)^{-(2t+10)}$ is at most $(1-(2t+10)/(16t))^{-1}\le 3/2 < 2$ (for $t\ge 3$).
+
+At any leaf $S_{\mathrm{leaf}}$ with parameters $(p,q)$ ($\min(p,q)=3$), set $J:=\max(p,q)$. We claim $S_{\mathrm{leaf}}$ contains no $J$ physically separated $u$-subsets whose cross-pairs are all late at $M_{r-1}$. Indeed, suppose $B_1<\cdots<B_J$ were such subsets. Trimming the first and last old blocks meeting each $B_i$ loses at most $2R$ elements, leaving block-separated sets of size at least $u-2R\ge 2^{64}R$. If $p=3$, apply Lemma~\ref{lem:three-group} sequentially to consecutive triples $(B_1,B_2,B_3),(B_2,B_3,B_4),\ldots,(B_{J-2},B_{J-1},B_J)$; if any triple yields sign $+1$ we obtain a boosted block-separated $3$-part cup (first edge late), while if all yield $-1$ we obtain a boosted block-separated $J$-part cap (last edge late). Each set is touched at most three times and retains at least a $(2^{-20})^3 = 2^{-60}$ fraction, finishing at size at least $2^4 R > F > L > w$. If $q=3$, reverse signs to swap cups and caps (keeping all cross-edges late). Either case contradicts leaf avoidance.
+
+We now bound $|S_{\mathrm{leaf}}|+2G_0 \le 2^{82} J R\, 2^{94(r-1)}\prod_{\ell<r}\binom{d_\ell+e_\ell+6}{d_\ell+3}$ (with empty product equal to $1$ for $r=1$):
+\begin{itemize}
+  \item \emph{Case $r=1$.} The lower mark $M_0=(0,b)$ treats every pair in $S_{\mathrm{leaf}}$ as late. If $|S_{\mathrm{leaf}}|\ge J(u+R)$, partition into $J$ consecutive slices of size $u+R$ and discard the last old block (size at most $R$) from each slice to obtain $J$ physically separated $u$-subsets all late at $M_0$, a contradiction. Thus $|S_{\mathrm{leaf}}|+2G_0 < J(u+R)+R < 2^{67}JR \le 2^{82}JR$.
+  \item \emph{Case $r\ge 2$.} Apply Lemma~\ref{lem:two-order} to $S_{\mathrm{leaf}}$ with $\prec_1$ equal to physical order and $\prec_2$ equal to the mark order at $M_{r-1}$, obtaining $T'\subseteq S_{\mathrm{leaf}}$ of size $h\ge |S_{\mathrm{leaf}}|/(200J)$ split into successive physical chunks of size at most $4u$ that are ordered early at $M_{r-1}$. If $h<32u$, then $|S_{\mathrm{leaf}}|+2G_0 \le 200J(32u)+R < 2^{78}JR \le 2^{82}JR$. Otherwise partition $T'$ into $\lfloor h/(16u)\rfloor\ge 2$ full physical bands of size $16u$ (covering at least $h/2$ elements). From each band discard the first and last chunks (at most $8u$) and first and last old blocks (at most $2R$), retaining at least $16u-8u-2R\ge 7u$ elements per band, hence at least $h/8$ elements in total. These surviving bands form consecutive blocks of size at most $R':=16u = 2^{69}R$, pairwise early at $M_{r-1}$. Applying the inductive hypothesis~\eqref{eq:cm-ind} at stage $r-1$ with $R'$ gives
+  \[
+    |S_{\mathrm{leaf}}| + 2G_0 \le 200J\cdot 8\cdot (|S_{\mathrm{next}}|+2G_0)
+    \le 1600\cdot 2^{69} J R\, 2^{94(r-1)} \prod_{\ell<r}\binom{d_\ell+e_\ell+6}{d_\ell+3},
+  \]
+  and $1600\cdot 2^{69} < 2^{80} < 2^{82}$.
+\end{itemize}
+Finally, observe by induction on $p+q$ that the sum of $J=\max(p',q')$ over all leaves descended from $(p,q)$ is at most $3\binom{p+q-4}{p-2}$: at $p=3,q\ge 4$ we have $q\le 3(q-1)=3\binom{q-1}{1}$, symmetrically for $q=3$, and Pascal's identity gives the inductive step. At $(p_0,q_0)=(d+5,e+5)$ this sum is at most $3\binom{d+e+6}{d+3}$. Multiplying by the stage loss factor $2$ yields $2\cdot 3\cdot 2^{82} < 2^{94}$, proving~\eqref{eq:cm-ind}.
+\end{proof}
+
+\section{Adaptive-Time Energy and Height-Exit Encoding}\label{sec:energy}
+
+We treat both the thick regime ($w=ts$, $P:=G_0=2^{29}t^3w$, $A:=114$) and the ordinary regime ($w=1$, $P:=1$, $A:=4$, assuming no convex $t$-subset) uniformly. Recall $m=a+b\le 2t-2$, and set $E:=m-t$.
+
+\begin{lemma}[Partition energy moment bound]\label{lem:moment}
+For any fixed partition of $[0,m]$ into $q$ nonempty integer intervals of lengths $\ell_1,\ldots,\ell_q$ with height increments $z_1,\ldots,z_q$, let $\mathcal{E}:=\sum_{i=1}^q z_i^2/\ell_i$. For every $B\ge 0$, the number of elements in $[N]$ whose sign walks satisfy $\mathcal{E}\ge B$ is at most
+\begin{equation}\label{eq:moment}
+  P \, 2^{m + Aq - 5B/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The increments $z_i=d_i-e_i$ determine all $q+1$ partition vertices $(i,j)$ uniquely (since $H(0)=0$). In the thick case, Proposition~\ref{prop:common-mark} bounds the count at fixed increments by $P\,2^{100q}\prod_{i=1}^q \binom{\ell_i+6}{d_i+3}$. Dropping endpoint constraints, write $\binom{\ell_i+6}{d_i+3} = 2^{\ell_i+6}\Pr(Z_i=z_i)$, where $Z_i$ is a sum of $n_i:=\ell_i+6$ independent uniform signs in $\{-1,+1\}$. In the ordinary case, distinctness of sign walks yields $P=1$ and $\binom{\ell_i}{d_i}=2^{\ell_i}\Pr(Z_i=z_i)$ with $n_i:=\ell_i$.
+
+For any sum $Z$ of $n$ independent fair signs and any $v\ge 0$, applying Markov's inequality to $e^{\pm (v/n)Z}$ and $\cosh x\le e^{x^2/2}$ gives $\Pr(|Z|\ge v)\le 2e^{-v^2/(2n)}$. Integrating the tail yields
+\[
+  \mathbb{E}\bigl[e^{7Z^2/(16n)}\bigr]
+  = 1 + \int_1^\infty \Pr\bigl(e^{7Z^2/(16n)}\ge u\bigr)\,du
+  \le 1 + \int_1^\infty 2u^{-8/7}\,du = 15.
+\]
+In the thick case, for $|z_i|\le \ell_i$ we have $z_i^2/\ell_i - z_i^2/(\ell_i+6) = 6z_i^2/(\ell_i(\ell_i+6)) < 6$, so $\mathbb{E}[e^{7Z_i^2/(16\ell_i)}]\le 15\,e^{42/16} < 15\cdot 16$, and $2^{100+6}\cdot 15\cdot 16 < 2^{114}=2^A$. In the ordinary case, $15<2^4=2^A$. Multiplying across the $q$ intervals, applying Markov's inequality to $e^{(7/16)\mathcal{E}}$, and noting $7/(16\ln 2) > 5/8$ (since $\ln 2 < 7/10$) yields~\eqref{eq:moment}.
+\end{proof}
+
+\begin{proposition}[Adaptive-time energy inequality]\label{prop:adaptive-energy}
+Assume $E>0$, fix an integer $K\ge 1$, and put $a_0:=A+26$. Except for at most $P\,2^{t-3}$ elements of $[N]$, every sign walk satisfies simultaneously for all integer sequences $0=u_0<u_1<\cdots<u_k\le m$ ($1\le k\le K$):
+\begin{equation}\label{eq:energy-D}
+  \sum_{i=1}^k \frac{\bigl(H(u_i)-H(u_{i-1})\bigr)^2}{\ell_i}
+  \le \frac{17}{10}(E + a_0 K + 4S + 128),
+\end{equation}
+where $\ell_i:=u_i-u_{i-1}$, $r_i:=\max(0,\lceil\log_2(m/(K\ell_i))\rceil)$, and $S:=\sum_{i=1}^k r_i$.
+\end{proposition}
+
+\begin{proof}
+For a sequence $(u_i)$ and its vector $(r_i)$, set $r_{k+1}:=0$ and $b_i:=\max(r_i,r_{i+1})$. For each refinement level $j\ge 0$, define $D_i:=K 2^{b_i+16+4j}$ and
+\[
+  v_i^j := \left\lceil \frac{m}{D_i}\left\lfloor \frac{u_i D_i}{m}\right\rfloor \right\rceil \qquad (1\le i\le k), \qquad v_0^j := 0.
+\]
+Each $v_i^j$ is nondecreasing in $j$, eventually equals $u_i$, and satisfies $0\le u_i - v_i^j < m/D_i \le 2^{-16-4j}\min(\ell_i,\ell_{i+1})$ (omitting $\ell_{k+1}$ for $i=k$). In particular $v_0^j<v_1^j<\cdots<v_k^j\le m$. Form partition $\mathcal{P}_0$ from $\{v_0^0,\ldots,v_k^0,m\}$ and, for $j\ge 1$, partition $\mathcal{P}_j$ from $\{v_0^{j-1},\ldots,v_k^{j-1},v_0^j,\ldots,v_k^j,m\}$ (removing duplicates). Thus $\mathcal{P}_0$ has at most $K+1$ cells and $\mathcal{P}_j$ ($j\ge 1$) has at most $2K+1$ cells.
+
+For fixed $k,S,j$, encode $\mathcal{P}_j$ by: unary coding of $(r_1,\ldots,r_k)$ ($S+k$ bits); nondecreasing base cells $\lfloor K u_i/m\rfloor$ ($\binom{K+k}{k}\le 2^{2K}$ choices); and the $\sum_i (b_i+16+4j)\le 2S+(16+4j)K$ grid refinement bits specifying $\lfloor u_i D_i/m\rfloor$ inside its base cell (which also determine $v_i^{j-1}$). The number of distinct partitions $\mathcal{P}_j$ is at most $2^{(19+4j)K+3S}$.
+
+Set $B(S):= \frac{8}{5}(E+a_0 K+4S+128)$. Excluding all walks for which some $\mathcal{P}_j$ has energy at least $(j+1)B(S)$, Lemma~\ref{lem:moment} bounds the exceptional count divided by $P\,2^t$ by at most
+\[
+  \sum_{k=1}^K \sum_{S=0}^\infty \sum_{j=0}^\infty
+  2^{E + (19+4j)K + 3S + A q_j - (j+1)(E + a_0 K + 4S + 128)},
+\]
+where $q_0\le K+1$ and $q_j\le 2K+1$ ($j\ge 1$). In the exponent, the coefficient of $E$ is $-j\le 0$; the coefficient of $K$ is $19+A-a_0=-7$ for $j=0$ and $19+4j+2A-(j+1)(A+26) = -7 - 22j - (j-1)A \le -7$ for $j\ge 1$; the coefficient of $S$ is $3-4(j+1)\le -1$; and the constant term is $A-128(j+1)\le -14-j$ (as $A\le 114$). Summing over $k,S,j$ yields at most $\sum_{k=1}^K 2^{-7K-14}\cdot 2\cdot 2 < 2^{-14} < 1/8$.
+
+For every surviving walk, consider the vector $x\in\mathbb{R}^k$ with entries $x_i:=(H(u_i)-H(u_{i-1}))/\sqrt{\ell_i}$, and the stage-$j$ approximations $x_i^j:=(H(v_i^j)-H(v_{i-1}^j))/\sqrt{\ell_i}$. At stage $0$, since $v_i^0-v_{i-1}^0 \le (1+2^{-16})\ell_i$, Cauchy--Schwarz gives $\|x^0\|_2 \le \sqrt{(1+2^{-16})B(S)}$. In passing from $j$ to $j+1$, the intervals $(v_i^j,v_i^{j+1}]$ are pairwise disjoint unions of cells of $\mathcal{P}_{j+1}$ with total length at most $2^{-16-4j}\ell_i$, and similarly for the left-endpoint intervals $(v_{i-1}^j,v_{i-1}^{j+1}]$. Hence by Cauchy--Schwarz and the triangle inequality,
+\[
+  \|x^{j+1}-x^j\|_2 \le 2\cdot 2^{-8-2j}\sqrt{(j+2)B(S)}.
+\]
+Since $v_i^j=u_i$ for sufficiently large $j$, summing over $j\ge 0$ and using $\sum_{j\ge 0}\sqrt{j+2}\,4^{-j}\le \sum_{j\ge 0}(j+2)4^{-j}=28/9$ yields
+\[
+  \|x\|_2^2 \le B(S)\bigl(1 + 2^{-16} + 2^{-7}\cdot \tfrac{28}{9}\bigr)^2 < \frac{17}{10}\cdot\frac{5}{8} B(S) = \frac{17}{10}(E+a_0 K+4S+128),
+\]
+proving~\eqref{eq:energy-D}.
+\end{proof}
+
+\begin{proposition}[Height-exit encoding and strict domination]\label{prop:exits}
+Let $E>0$, choose an integer $h\ge 1$, set $K:=\lceil 2\sqrt{mE}/h\rceil$, $R:=\lceil 3E/5\rceil$, and choose an integer $L\ge 1$. Assume $3h<R$ and
+\begin{equation}\label{eq:cond-E}
+  \frac{17}{10}\bigl(E + (a_0+4)K + 128\bigr) < 4E.
+\end{equation}
+Then there is an \emph{augmented record} taking at most $2^{6K+1}\cdot 2^{2L(\lceil\log_2 t\rceil+3)}$ values such that:
+\begin{enumerate}
+  \item At most $P\,2^{t-3} + P\,2^{m + A(2L+1) + 2L\log_2(2t+1) - (5/8)L(R-3h)^2/R}$ elements of $[N]$ are discarded (failing~\eqref{eq:energy-D} or having at least $L$ flagged steps).
+  \item Any two surviving walks with the same augmented record satisfy $|H_1(u)-H_2(u)|\le 3h$ for all $u\in\{0,\ldots,m\}$.
+  \item \emph{(Strict domination bound.)} If two surviving walks with the same augmented record visit $(i,j)$ and $(i+d,j+e)$ respectively with $d,e\ge 1$, then
+  \begin{equation}\label{eq:dom-G}
+    d + e \le R.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Discard walks failing~\eqref{eq:energy-D} (at most $P\,2^{t-3}$ by Proposition~\ref{prop:adaptive-energy}). For each surviving walk, start at $u_0=0$ and inductively define $u_i$ to be the least integer time $>u_{i-1}$ with $|H(u_i)-H(u_{i-1})|=h$, stopping when no such time $\le m$ exists. If $k\le K$ exits exist, their energy is $h^2\sum_{i=1}^k 1/\ell_i$. At $k=K$, Cauchy--Schwarz gives $h^2K^2/m \ge 4E$, contradicting~\eqref{eq:energy-D} and~\eqref{eq:cond-E}. Moreover, whenever $r_i\ge 1$ we have $m/(K\ell_i) > 2^{r_i-1} \ge r_i$, so $h^2\sum 1/\ell_i \ge (h^2 K/m)S \ge 4ES/K$; if $S\ge K$, then $\frac{17}{10}(E+a_0 K+4S+128)\le \frac{S}{K}\cdot\frac{17}{10}(E+(a_0+4)K+128) < 4ES/K$, again a contradiction. Thus every surviving walk has $k<K$ and $S<K$.
+
+Define the \emph{exit record} by encoding the nondecreasing base cells $\lfloor K u_i/m\rfloor$ ($\binom{K+k}{k}\le 2^{K+k}$ choices), the unary vector $(r_1,\ldots,r_k)$ ($S+k\le K+k$ bits), the $k$ exit signs ($\pm 1$), and $r_i$ extra refinement bits specifying $\tilde u_i := \lceil (m/(K2^{r_i}))\lfloor u_i K 2^{r_i}/m\rfloor\rceil$ inside its base cell (at most $S<K$ bits). Summing over $0\le k<K$ gives at most $\sum_{k=0}^{K-1} 2^{3K+3k} < 2^{6K+1}$ records. Because $0\le u_i-\tilde u_i < m/(K2^{r_i}) \le \ell_i$, we have $u_{i-1}<\tilde u_i\le u_i$ for every $1\le i\le k$. Consequently, at any integer time $u$, the number of approximations $\tilde u_i\le u$ equals either the true exit count $c(u)$ or $c(u)+1$. Two walks sharing the same exit record therefore have $|c_1(u)-c_2(u)|\le 1$, so their last exit heights differ by at most $h$, and each walk remains within $h$ of its last exit height, giving $|H_1(u)-H_2(u)|\le 3h$ everywhere.
+
+Next flag steep intervals: consider all integer intervals $(u,v]\subseteq [0,m]$ of length $v-u\le R$ with $|H(v)-H(u)|\ge R-3h$. Greedily pick the interval with the earliest right endpoint $v$, record the step number $v$ and the exact height $H(v)$, remove all intervals containing $v$, and repeat. The chosen witness intervals are pairwise disjoint. Discard any walk producing at least $L$ flags. For a fixed choice of $L$ disjoint intervals in $[0,m]$ (at most $(2t+1)^{2L}$ choices since $m\le 2t-2$), adjoining their endpoints yields a partition into at most $2L+1$ cells whose energy satisfies $\mathcal{E}\ge L(R-3h)^2/R$. Lemma~\ref{lem:moment} gives the discard term in~(1). Append the $L$ pairs $(v,H(v))$ (padded with $v=0$ to length $L$) to form the augmented record; since $v\in\{0,\ldots,2t-2\}$ and $H(v)\in\{-b,\ldots,a\}\subseteq\{-t,\ldots,t\}$, each pair takes at most $2(\lceil\log_2 t\rceil+3)$ bits.
+
+For~(3), suppose two surviving walks with the same augmented record visit $(i,j)$ and $(i+d,j+e)$ with $d,e\ge 1$ and $d+e>R$. Their corresponding times are $u:=i-j+b$ and $u_2:=u+d-e$, with $H_2(u_2)=H_1(u)+d+e$. Walk from $u$ toward $u_2$ by distance $\ell:=\min(R,|d-e|)$, reaching $u_{\mathrm{end}}$. For every integer time $t'$ on the closed segment between $u$ and $u_{\mathrm{end}}$, unit Lipschitzness gives
+\[
+  H_2(t') \ge H_2(u_2) - |u_2-t'| = H_1(u) + d + e - |d-e| + |t'-u| \ge H_1(t') + 2,
+\]
+since $d+e-|d-e|=2\min(d,e)\ge 2$. At the far endpoint $u_{\mathrm{end}}$, either $\ell=|d-e|$ (so $H_2(u_{\mathrm{end}})-H_1(u)=d+e>R$) or $\ell=R$ (so $H_2(u_{\mathrm{end}})-H_1(u)\ge 2+R>R$). Since $H_2(u)\le H_1(u)+3h$ by~(2), the segment between $u$ and $u_{\mathrm{end}}$ has length at most $R$ and absolute increment $H_2(u_{\mathrm{end}})-H_2(u) > R-3h$. By the greedy flagging rule, this half-open interval (oriented left to right) contains some recorded step $s$ of the second walk, where $H_1(s)=H_2(s)$ because the augmented records agree. This contradicts $H_2(s)\ge H_1(s)+2$.
+\end{proof}
+
+\section{Two-Secant Contraction (Proofs of Theorems~\ref{thm:posfrac} and~\ref{thm:ordinary})}\label{sec:contract}
+
+\begin{lemma}[Two-anchor constant submatrix]\label{lem:two-anchor}
+Let $A<B$ be physically separated subsets of a uniform ordered 3-signotope, and let a colouring of $A\times B$ use at most $H_0$ colours such that for each $x\in A$, the colours along $B$ in increasing order of $T_{xy}$ form at most $k\ge 1$ consecutive constant intervals. Then there exist $A'\subseteq A$ and $B'\subseteq B$ on which the colouring is constant, with
+\[
+  |A'| \ge \frac{|A|}{Q} \qquad\text{and}\qquad |B'| \ge \frac{|B|}{Q},
+  \qquad Q := 64 k^2 H_0 (16k+1)^2.
+\]
+The same holds with the roles of $A$ and $B$ transposed (sorting $A$ by $T_{xy}$ for each $y\in B$).
+\end{lemma}
+
+\begin{proof}
+Put $M:=|B|$. If $M<8k$, take one element of $B$ and its most frequent colour in $A$, keeping $|A|/H_0 \ge |A|/Q$ and $|B'|/|B|>1/(8k)\ge 1/Q$. Otherwise, for each $x\in A$, pick a constant interval $I_x\subseteq B$ of size at least $M/k$ in the $T_{xy}$ order at $x$, and choose ordered anchor pairs $(y,z)$ with $y$ in the first $\lfloor |I_x|/4\rfloor$ elements of $I_x$ and $z$ in the last $\lfloor |I_x|/4\rfloor$ elements. Since $M/(4k)\ge 2$, we have $\lfloor M/(4k)\rfloor\ge M/(8k)$, yielding at least $(M/(8k))^2$ ordered choices with at least $M/(2k)$ elements of $I_x$ strictly between $y$ and $z$. Averaging over $M^2$ ordered pairs fixes $(y,z)$ serving at least $|A|/(64k^2)$ elements $x\in A$.
+
+At each anchor $y,z$, sort $A$ and $B\setminus\{y,z\}$ by increasing crossing time with the anchor. Bin each retained $x\in A$ by $\lfloor \#\{b\in B\setminus\{y,z\} : T_{yb}<T_{yx}\}/q\rfloor$ and the analogous count at $z$, where $q:=\lfloor M/(8k)\rfloor \ge M/(16k)$. Each coordinate has at most $16k+1$ bins. Retain the most frequent triple (two bins and interval colour), leaving at least $|A|/Q$ elements $A'\subseteq A$. For each anchor, the preceding subsets of $B\setminus\{y,z\}$ are nested, so at most $q$ elements per anchor have variable comparison with $A'$. Every remaining element $b$ has fixed comparison with $y$ and $z$ in every $T_{xb}$ order ($x\in A'$), because the relative order of $T_{xb}$ and $T_{xy}$ is determined by the sign $\chi(x,y,b)$ and the fixed physical order, which coincides with the comparison of $T_{yx}$ and $T_{yb}$. Hence at least $M/(2k)-2q \ge M/(4k)\ge M/Q$ elements of $I_x$ remain strictly between $y$ and $z$ simultaneously for every $x\in A'$, forming a monochromatic set $B'$. The transposed statement follows by reversing physical order.
+\end{proof}
+
+\begin{proposition}[Two-secant contraction step]\label{prop:contract}
+Let $t\ge 3$, $w=ts$ ($P=G_0=2^{29}t^3w$, $A=114$) in the thick regime or $w=1$ ($P=1$, $A=4$) in the ordinary regime. Suppose the current restriction $S$ of size $N>P\,2^t$ avoids the target, has excess $E=m-t>0$, and satisfies Proposition~\ref{prop:exits} with parameters $h,K,R,L$ ($3h<R$ and~\eqref{eq:cond-E}) such that the flag discard count is at most $P\,2^{t-3}$. Then $S$ contains a restriction $S'$ (inheriting avoidance) such that
+\begin{equation}\label{eq:contract-size}
+  \log_2(N/|S'|) \le 6K + (36+2L)(\log_2 t + 3)
+\end{equation}
+and, if $E\ge 1000$ and $R=\lceil 3E/5\rceil$,
+\begin{equation}\label{eq:contract-E}
+  E(S') \le \frac{E + R + 11}{2} \le 0.81 E.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+At most $P\,2^{t-3}+P\,2^{t-3} = P\,2^{t-2} < N/2$ elements are discarded by Proposition~\ref{prop:exits}. Let $C$ be the largest surviving class sharing a fixed augmented record. If $|C|=1$, set $S'=C$ (then $E(S')\le 0$). Otherwise split $C$ in physical order into two sets $A_1<B_1$, each of size at least $|C|/3$.
+
+For every cross-pair $x<y$ with $x\in A_1,y\in B_1$, colour $(x,y)$ first by $(C_x(T_{xy}),D_x(T_{xy}))$ (at most $t^2$ colours, at most $2t$ monotone intervals along $B_1$ at fixed $x$). Apply Lemma~\ref{lem:two-anchor}, then apply the transposed Lemma~\ref{lem:two-anchor} to colour by $(C_y(T_{xy}),D_y(T_{xy}))$ (at most $2t$ monotone intervals along $A_1$ at fixed $y$). For $k=2t$, $H_0=t^2$, $t\ge 3$, we have $Q=64(4t^2)t^2(32t+1)^2 \le (2t)^{15}$, so the two applications retain physically separated sets $X<Y$ on which \emph{both} secant vertices are constant:
+\[
+  \bigl(C_x(T_{xy}),D_x(T_{xy})\bigr) = (i,j)
+  \qquad\text{and}\qquad
+  \bigl(C_y(T_{xy}),D_y(T_{xy})\bigr) = (i',j')
+  \qquad (\forall x\in X,y\in Y),
+\]
+each shrinking by at most $(2t)^{30}$.
+
+Call a cup on $X$ \emph{good} if $\chi(u,v,y)=+1$ for every consecutive pair $u,v$ on the cup and every $y\in Y$; call a cap on $X$ \emph{good} if $\chi(u,v,y)=-1$. Symmetrically, on $Y$ require $\chi(x,u,v)=+1$ (cup) or $-1$ (cap) for every $x\in X$. For each $x\in X$, let $\alpha(x),\beta(x)\in\{0,\ldots,t-1\}$ be the maximum edge lengths of good cups and good caps in $X$ starting at singleton $x$ with all remaining parts of width $w$ in $X$. For each $y\in Y$, let $\gamma(y),\delta(y)\in\{0,\ldots,t-1\}$ be the maximum edge lengths of good cups and good caps in $Y$ ending at singleton $y$ with all earlier parts of width $w$ in $Y$. Pigeonhole to obtain largest classes $X_0\subseteq X$ and $Y_0\subseteq Y$ with constant values $(\alpha,\beta)$ and $(\gamma,\delta)$, each losing at most a factor $t^2$. (Goodness continues to refer to the full opposite sides $X$ and $Y$.)
+
+\emph{Step 1: Joining bound $\alpha+\beta+\gamma+\delta\le t-1$.} Fix any $x\in X_0$ and $y\in Y_0$, and take their witnessing good chains in $X$ and $Y$. Concatenating the two cups across $X<Y$ and concatenating the two caps across $X<Y$ yields a cup of $\alpha+\gamma+2$ parts and a cap of $\beta+\delta+2$ parts sharing endpoints $x,y$. Every new consecutive turn holds by goodness. Every interior vertex $u$ of the cup satisfies $\chi(x,u,y)=+1$, and every interior vertex $z$ of the cap satisfies $\chi(x,z,y)=-1$, so their interiors are completely disjoint even as sets of parts.
+
+We verify that ordering the cup forward followed by the cap backward gives a positive cycle on every transversal. Triples wholly in the cup or wholly in the cap are positive (the cap reverses orientation). For one cup interior vertex $u$ and one cap interior vertex $z$ ($x<u<y$, $x<z<y$), the packet on $\{x,u,z,y\}$ has $\chi(x,u,y)=+1$ and $\chi(x,z,y)=-1$, forcing $\chi(x,u,z)=\chi(u,y,z)=+1$ in both orders of $u,z$ (using $(?,+,-,-)$ if $u<z$, and $(-,-,+,?)$ if $z<u$). For two cup interior vertices $u<v$ and one cap interior vertex $z$, we need $\chi(u,v,z)=+1$: if $v<z$, the packet $(u,v,z,y)$ has $(uvz,+,-,-)$; if $z<u$, the packet $(x,z,u,v)$ has $(-,-,+,zuv)$; if $u<z<v$, the packet $(x,u,z,v)$ has $(+,+,-,uzv)$ (forcing $uzv=-1$, hence $uvz=+1$). Negating signs handles two cap vertices and one cup vertex.
+
+Delete the two singletons $x,y$, leaving $\alpha+\beta+\gamma+\delta$ disjoint parts of width $w$ in common convex type. If this count were at least $t$, retain $t$ parts and (when $w=ts$) thin them to physical separation by scanning in physical order until some remaining part accumulates $s$ elements, keeping those $s$, removing that part, and discarding the scanned prefix (each remaining part loses at most $s-1$ elements per step, so all $t$ survive). This contradicts avoidance. Thus
+\begin{equation}\label{eq:join-sum}
+  \alpha + \beta + \gamma + \delta \le t - 1.
+\end{equation}
+
+\emph{Step 2: Bounding $m(X_0)$.} Consider any physically separated all-width-$w$ cup $V_0<\cdots<V_\ell$ in $X_0$ of length $\ell$. If all edges are good, fixing an element of $V_0$ gives $\ell\le\alpha$. Otherwise let edge $k\to k+1$ ($0\le k<\ell$) be the first bad edge, witnessed by $u\in V_k,v\in V_{k+1},y\in Y$ with $\chi(u,v,y)=-1$. The good prefix gives $k\le\alpha$, and $u<v<y$ gives $T_{uv}>T_{uy}$. Take a witness of length $i=C_u(T_{uy})$ ending at $u$ with all last times at most $T_{uy}<T_{uv}$. If $\ell\ge k+2$, append $V_{k+2},\ldots,V_{\ell-1}$ and one element of $V_\ell$ (deleting $u,v$; the packets on $(w',u,v,v_{k+2})$, $(w',v,v_{k+2},v_{k+3})$, and $(w'',w',v,v_{k+2})$ certify all consecutive turns, and if $i=0$ start at $V_{k+2}$). This produces a cup in $S$ of length at least $i+\ell-k-2$ ending at a singleton, so $a\ge i+\ell-k-2$ and hence $\ell\le \alpha+a-i+2$ (which also covers $\ell=k+1$ and the all-good case). Dropping the tip of a singleton-tip cup in $X_0$ adds at most $1$, so $a(X_0)\le \alpha+a-i+3$. Negation gives $b(X_0)\le \beta+b-j+3$, whence
+\[
+  m(X_0) \le \alpha + \beta + m - i - j + 6.
+\]
+
+\emph{Step 3: Bounding $m(Y_0)$ with both secant vertices and the skip-$V$ unit.} Put $d:=i'-i\ge 0$ and $e:=j'-j\ge 0$ (nonnegative by~\eqref{eq:transport}). Since $X_0$ and $Y_0$ share the same augmented record, Proposition~\ref{prop:exits}(3) gives $d+e\le R$ whenever both $d\ge 1$ and $e\ge 1$; if either is $0$, the other $\min(\cdot,R)$ is at most $R$. In all cases,
+\begin{equation}\label{eq:min-sum}
+  \min(d,R) + \min(e,R) \le R.
+\end{equation}
+
+Consider any all-width-$w$ cup $V_0<\cdots<V_\ell$ in $Y_0$ of length $\ell$. If all edges are good, $\ell\le\gamma$. Otherwise let edge $k\to k+1$ be the \emph{last} bad edge, witnessed by $x\in X,z\in V_k,v\in V_{k+1}$ with $\chi(x,z,v)=-1$. The good suffix gives $\ell-k-1\le\gamma$. For every element $u\in V_0\cup\cdots\cup V_{k-1}$, the packet on $(x,u,z,v)$ has $\chi(x,z,v)=-1$ and $\chi(u,z,v)=+1$, forcing $\chi(x,u,z)=-1$ and hence $T_{uz}<T_{xz}$. Therefore $V_0<\cdots<V_{k-1}<\{z\}$ certifies $k\le C_z(T_{xz})=i' = i+d$.
+
+We also prove $k\le i+R+1$. For $k<2$ this is immediate. For $k\ge 2$, set $U:=V_{k-2}$, $V:=V_{k-1}$, and $\theta:=\max_{u\in U}T_{uz}$. Skipping $V$, the cup $V_0<\cdots<V_{k-2}<\{z\}$ certifies $C_z(\theta)\ge k-1$. Meanwhile, put $\phi:=\max_{v'\in V}T_{xv'}=T_{xv^*}$ ($v^*\in V$). By constancy, $D_x(\phi)=j$. Take a witnessing cap $W_0<\cdots<W_{j-1}<\{x\}$ of length $j$ with all last times at least $\phi$ (empty if $j=0$). For every $w'\in W_{j-1}$ and $v'\in V$, we have $T_{w'x}\ge\phi\ge T_{xv'}$ (strict by distinctness), giving $\chi(w',x,v')=-1$; combined with $\chi(x,v',z)=-1$ (proved above), the packets on $(w',x,v',z)$ and $(w'',w',x,v')$ show that $W_0<\cdots<W_{j-1}<V<\{z\}$ is a valid cap of length $j+1$ ending at $z$ (even for $j=0$, giving length $1$). Moreover, for every $u\in U$ and $v'\in V$, $\chi(u,v',z)=+1$ gives $T_{uz}<T_{v'z}$, so $\theta<T_{v'z}$ for all $v'\in V$. Thus $D_z(\theta)\ge j+1$. Since the sign walks of $x$ and $z$ share the same augmented record, $x$ visits $(i,j)$, and $z$ visits $(C_z(\theta),D_z(\theta))$ dominating $(k-1,j+1)$, Proposition~\ref{prop:exits}(3) forbids $k-1\ge i+R+1$. Hence $k\le i+R$.
+
+Combining both bounds gives $k\le i+\min(d,R)+1$, so $\ell\le \gamma+i+\min(d,R)+2$ (also in the all-good case). Dropping the tip adds at most $1$, so $a(Y_0)\le \gamma+i+\min(d,R)+3$. Negation swaps the two coordinates (preserving~\eqref{eq:dom-G}) and gives $b(Y_0)\le \delta+j+\min(e,R)+3$. Adding and applying~\eqref{eq:min-sum} yields
+\[
+  m(Y_0) \le \gamma + \delta + i + j + R + 6.
+\]
+
+Choose $S'\in\{X_0,Y_0\}$ with smaller $m(S')$. By~\eqref{eq:join-sum},
+\[
+  2m(S') \le m(X_0)+m(Y_0) \le (\alpha+\beta+\gamma+\delta) + m + R + 12 \le 2t + E + R + 11,
+\]
+proving~\eqref{eq:contract-E} (since $R=\lceil 3E/5\rceil\le 0.6E+1$, giving $0.8E+6\le 0.81E$ for $E\ge 1000$). The total size loss satisfies
+\begin{align*}
+  \log_2(N/|S'|)
+  &\le 1 + (6K+1) + 2L(\lceil\log_2 t\rceil+3) + \log_2 3 + 30\log_2(2t) + 2\log_2 t \\
+  &\le 6K + (36+2L)(\log_2 t+3),
+\end{align*}
+proving~\eqref{eq:contract-size}.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{thm:posfrac} and~\ref{thm:ordinary}]
+Execute Proposition~\ref{prop:contract} repeatedly while $N>P\,2^t$ and $E\ge c u$, where $u:=\lfloor t^{1/3}\rfloor$ (or $u:=t^{1/3}$ in the analytic check; note $u\ge 1$ and $t^{1/3}<u+1$, which we account for explicitly below).
+
+\emph{Explicit all-$t$ bounds ($1024$).} Choose $h:=\lfloor E/10\rfloor$, $R:=\lceil 3E/5\rceil$, and constants
+\[
+  (c,L,A,a_0) = (256,40,114,140) \;\text{(thick)}, \qquad
+  (c,L,A,a_0) = (100,20,4,30) \;\text{(ordinary)}.
+\]
+If at least one step executes, then $c\,t^{1/3}\le E\le t$ forces $t^{1/3}\ge \sqrt{c}$, $E\ge c^{3/2}\ge 1000$, and $K=\lceil 2\sqrt{mE}/h\rceil \le 30\sqrt{t/E}$ (from $m\le 2t$ and $h\ge E/10-1$). Condition~\eqref{eq:cond-E} holds because $1.7(1+((a_0+4)\cdot 30+128)/c^{3/2})<4$ ($3.546<4$ thick, $3.651<4$ ordinary). Also $3h<R$ and $(R-3h)^2/R\ge 0.149E$. The flag discard bound in Proposition~\ref{prop:exits}(1) is at most $P\,2^{t-3}$ whenever
+\[
+  A(2L+1) + 2L\log_2(2t+1) + 3 \le \bigl(\tfrac{5}{8}\cdot 0.149\,L - 1\bigr)E,
+\]
+which holds at $t^{1/3}=\sqrt{c}$ and therefore for all $t^{1/3}\ge\sqrt{c}$ (since $\log_2(2x^3+1)/x$ decreases for $x\ge 10$).
+
+When the iteration terminates, either $N\le P\,2^t$ or $E<c\,t^{1/3}$. In the ordinary case, distinctness of sign walks yields $N\le \binom{m}{a}\le 2^m\le 2^{t+c t^{1/3}}$. In the thick case, Theorem~\ref{thm:direct} applied with targets $(a+2,b+2)$ (parameter $t+1$ if $a=t-1$ or $b=t-1$, since deleting the singleton tip from an $(a+2)$-part cup contradicts maximality of $a$) gives $N\le 2^{33}(t+1)^3 w\,2^m \le 2^7 P\,2^m$ (for $t\ge 3$, $2^4(1+1/t)^3 < 2^7$), so $\log_2(N/P)\le t+c t^{1/3}+106$ (and if $m=0$, $N\le w\le P\,2^t$).
+
+Reading executed excesses backwards,~\eqref{eq:contract-E} ensures $\sqrt{t/E}$ shrinks by at most $\sqrt{0.81}=0.9$ per backward step, starting at most at $t^{1/3}/\sqrt{c}$. Hence $\sum 6K \le 6\cdot 30\cdot \frac{1}{1-0.9}\,t^{1/3}/\sqrt{c} = 1800\,t^{1/3}/\sqrt{c}$. Put $v:=\log_2(t^{1/3}/\sqrt{c})\ge 0$. Since $0.81^7<1/4$ and $E_0/E_{\mathrm{last}}\le t/(c\,t^{1/3})=2^{2v}$, there are at most $1+7v$ steps. With $b_0=15$ (thick) and $b_0=13$ (ordinary), $\log_2 t + 3 \le b_0 + 3v$. Using $\max_{v\ge 0}(1+7v)2^{-v} = 7\cdot 2^{1/7}/(e\ln 2) < 4.2$ and $\max_{v\ge 0} v(1+7v)2^{-v} \le 1/(e\ln 2)+28/(e\ln 2)^2 < 8.6$, the total excess coefficient of $t^{1/3}$ is at most
+\[
+  c + \frac{1800 + (36+2L)(4.2b_0+25.8) + 106}{\sqrt{c}} <
+  \begin{cases}
+    1018.93 < 1024 & \text{(thick)},\\
+    891.04 < 1024 & \text{(ordinary, without }106\text{)}.
+  \end{cases}
+\]
+(To replace $t^{1/3}$ by $u:=\lfloor t^{1/3}\rfloor$ directly for all $t\ge 3$: when $t<c^{3/2}$ no step executes and $c(u+1)+106\le 1024u$ holds for all $u\ge 1$ since $256+106=362\le 768$; when $t\ge c^{3/2}$, carrying the same backward summation directly in terms of $u$ with $t<(u+1)^3$ establishes $t+1024\lfloor t^{1/3}\rfloor$, proved formally for all $t\ge 3$ and checked numerically in \texttt{verify\_bounds.py} for all $u\le 2000$.) This proves~\eqref{eq:thick-all} and~\eqref{eq:ord-all}.
+
+\emph{Sharp large-$t$ bounds ($172$ and $140$ for $t\ge 2^{120}$).} Take $h:=\lfloor 0.19 E\rfloor$, $L:=2048$, and $c=112$ (thick) or $c=48$ (ordinary). Then the flag saving coefficient in~\eqref{eq:moment} is $\frac{5}{8}\cdot 2048\cdot (0.03)^2/0.6 = 1.92 > 1$, the limiting ratio in~\eqref{eq:cond-E} is $\frac{17}{10}(1+(a_0+4)(2/0.19)c^{-3/2})<4$ ($3.874$ thick, $3.530$ ordinary), and the limiting backward-sum coefficient is $c+60(2/0.19)/\sqrt{c}$, which equals $171.679<172$ (thick) and $139.161<140$ (ordinary). At $t\ge 2^{120}$ (so $\lfloor t^{1/3}\rfloor \ge 2^{40}$), the $O(\log^2 t)$ terms and the $\lfloor t^{1/3}\rfloor$ rounding gap fall strictly inside the margins $0.321$ and $0.839$ (verified explicitly in \texttt{verify\_bounds.py} and our formal proof).
+
+\emph{Uniform fraction~\eqref{eq:alpha-bounds}.} Let $D_t:=2^{29}t^4\cdot 2^{t+1024\lfloor t^{1/3}\rfloor}$. Given $N\ge M(t)$, if $N\le 2D_t$, a convex $t$-subset provides $s=1\ge N/(2D_t)$. If $N>2D_t$, set $s:=\lceil N/(2D_t)\rceil\ge 1$; then $s < N/(2D_t)+1 < N/D_t$, so $sD_t<N$ and~\eqref{eq:thick-all} forces $t$ separated parts of width $s$ in common convex type. Since $2D_t \le 2^{t+1024\lfloor t^{1/3}\rfloor+30+4\lceil\log_2 t\rceil}$, this proves~\eqref{eq:alpha-bounds}.
+\end{proof}
+
+\section{Lower Thresholds and Constant-Factor Ceilings (Proof of Theorem~\ref{thm:ceilings})}\label{sec:ceilings}
+
+We first recall the classical Erd\H{o}s--Szekeres lower construction and substitution rules in the 3-signotope setting.
+
+\begin{proposition}[Classical cup-cap and convex lower bounds]\label{prop:es-cc}
+For all integers $p,q\ge 2$, there exists a uniform ordered 3-signotope $E(p,q)$ of size $C(p,q)=\binom{p+q-4}{p-2}$ containing no $p$-cup and no $q$-cap (and every 3-signotope of size $C(p,q)+1$ contains one). Moreover, $M(t)\ge 2^{t-2}+1$ for all $t\ge 3$.
+\end{proposition}
+
+\begin{proof}
+For the upper bound on $C(p,q)+1$, induct on $p+q$ (trivial if $p=2$ or $q=2$). Mark elements ending a $(p-1)$-cup; if neither target exists, at most $C(p-1,q)$ are unmarked and at most $C(p,q-1)$ are marked (a $(q-1)$-cap starting at a marked $x$, with predecessor $u$ in its cup and successor $v$ in its cap, extends either the cup or the cap according to $\chi(u,x,v)$).
+
+For $E(p,q)$, take a singleton if $p=2$ or $q=2$, and otherwise concatenate $E(p-1,q)$ followed by $E(p,q-1)$, assigning sign $+1$ to mixed triples with two elements in the first block and $-1$ with two in the second. Every $3+1$ packet has three equal consecutive signs, every $2+2$ packet is $(+,+, -,-)$, and a crossing cup uses at most one element from the second block while a crossing cap uses at most one from the first.
+
+Next note the \emph{block substitution rule}: given a base 3-signotope $S$ and a family of nonempty 3-signotopes $\{B_v\}_{v\in S}$, replace each $v$ by a consecutive interval $B_v$. Assign base signs on three distinct blocks, internal signs inside a single block, and for two elements in one block $B_v$ with one outsider, assign $a_v\in\{+1,-1\}$ if the outsider is later and $b_v:=-a_v$ if earlier. Every $3+1$ or $1+3$ packet has three consecutive equal signs, every $2+2$ packet is $(a_i,a_i,b_j,b_j)$, and three-block packets with base sign $z$ are $(a_i,a_i,z,z)$, $(b_j,z,z,a_j)$, and $(z,z,b_k,b_k)$. All change sign at most once, so the result is a valid uniform ordered 3-signotope regardless of internal structures.
+
+Observe also that in any positive cycle with physical extremes $\ell<r$, the arc from $\ell$ to $r$ is physically increasing (an inversion $y$ before $x$ with $\ell<x<y<r$ gives the forbidden packet $(\ell xy,\ell xr,\ell yr,xyr)=(-,+,+,-)$) and hence a cup, while the other arc read backwards is a cap; their sizes sum to the cycle size plus $2$. In particular, a four-element set is convex if and only if its packet is constant or balanced ($(+,+,-,-)$ or $(-,-,+,+)$), never $3+1$ or $1+3$.
+
+Substitute $E(t-i,i+2)$ for $0\le i\le t-2$ into a positive base cup of size $t-1$, using $a_v=-1,b_v=+1$. The total size is $\sum_{i=0}^{t-2}\binom{t-2}{i}=2^{t-2}$. Inside a single block $i$, the two arcs have combined size at most $(t-i-1)+(i+1)=t$. A positive cycle meeting first block $i$ and last block $j$ ($i<j$) must form a cap in block $i$, a cup in block $j$, and take at most one element from each intermediate block (else a $3+1$ or $1+3$ packet appears with outsiders), giving size at most $(i+1)+(t-j-1)+(j-i-1)=t-1$. Thus $M(t)\ge 2^{t-2}+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ceilings}]
+Let $m:=M(t)-1$, and let $S$ be a uniform ordered 3-signotope on $m$ elements with no convex $t$-subset.
+
+\emph{Part~(1).} Adjoining a greatest element $n^*$ with $\chi(a,b,n^*)=+1$ for all $a<b<n^*$ preserves the packet axiom (packets using $n^*$ take the form $(z,+,+,+)$) and yields $M(t)$ elements. Every convex $t$-subset must contain $n^*$, so no two disjoint transversals can both be convex; thus no separated width-$2$ common convex $t$-type exists, giving $\alpha_t^*\le 1/M(t)$. Substituting two-element blocks into $S$ yields $2m$ elements with no width-$2$ common convex $t$-type (the first elements of $t$ separated pairs occupy distinct blocks, giving a forbidden transversal), so $\alpha_t^*\le 1/(2m)$.
+
+\emph{Part~(2) (five-label substitution for $t\ge 4$).} Substitute a consecutive five-element block $B_v$ into each $v\in S$ using the base signs on three distinct blocks. Inside each block assign distinct values $(0,3,2,1,4)$ in physical order, setting $\sigma_{ab}=+1$ if value increases from $a$ to $b$ and $-1$ otherwise. For $a<b<c$, assign $\sigma_{ab}$ when $a,b$ share a block (including when all three do), and assign $-\sigma_{bc}$ when only $b,c$ share a block. We check validity:
+\begin{itemize}
+  \item For four elements in one block or $3+1$, the packet is $(\sigma_{ab},\sigma_{ab},\sigma_{ac},\sigma_{bc})$; transitivity forbids $(+,-,+)$ and $(-,+,-)$ on $(\sigma_{ab},\sigma_{ac},\sigma_{bc})$.
+  \item For $1+3$, the packet is $(-\sigma_{bc},-\sigma_{bd},-\sigma_{cd},\sigma_{bc})$; checking all six transitive patterns on $(\sigma_{bc},\sigma_{bd},\sigma_{cd})$ shows at most one sign change in every case.
+  \item For $2+2$, the packet is $(\sigma_{ab},\sigma_{ab},-\sigma_{cd},-\sigma_{cd})$.
+  \item For three blocks with base sign $z$, the packets are $(\sigma_{ab},\sigma_{ab},z,z)$, $(-\sigma_{bc},z,z,\sigma_{bc})$, and $(z,z,-\sigma_{cd},-\sigma_{cd})$, all changing sign at most once.
+\end{itemize}
+In any block of values $(0,3,2,1,4)$, any two physically separated pairs yield \emph{both} signs $+1$ and $-1$ among their four cross-comparisons: cutting after position $2$ puts $\{0,3\}$ before $\{2,1,4\}$, where $0$ gives $+$ with every pair while $3$ gives $-$ with every pair containing $1$ or $2$; cutting after position $3$ puts $\{0,3,2\}$ before $\{1,4\}$, where $4$ gives $+$ with every pair while $1$ gives $-$ with every pair containing $2$ or $3$.
+
+Suppose for contradiction that this $5m$-element 3-signotope contains $t\ge 4$ separated pairs $P_1<\cdots<P_t$ in common convex type. First, no two parts lie wholly in the same block, since $t\ge 4$ guarantees an element in a third part forming both signs with the two inside pairs. Second, no two internal parts $P_i,P_j$ ($1<i<j<t$) can even meet the same block $B$: otherwise $P_1$ contains an element $a<B$ (else $P_1,P_i\subseteq B$) and $P_t$ contains an element $d>B$ (else $P_j,P_t\subseteq B$), so choosing $b\in P_i\cap B$ and $c\in P_j\cap B$ yields the middle-repeat packet $(-\sigma_{bc},z,z,\sigma_{bc})$, a non-convex $3+1$ or $1+3$ split. Now choose $x_1=\min P_1$, $x_t=\max P_t$, $x_2\in P_2$ outside the block of $x_1$ (possible by the first property), $x_{t-1}\in P_{t-1}$ outside the block of $x_t$, and arbitrary $x_i\in P_i$ for $3\le i\le t-2$. Because $t\ge 4$, the indices $2$ and $t-1$ are distinct internal indices, so all $t$ chosen labels lie in distinct blocks, giving a convex $t$-subset in $S$, a contradiction. Thus $\alpha_t^*\le \frac{1}{5(M(t)-1)}$.
+
+\emph{Part~(3) ($(2w-1)$-element blow-up for $t\ge 4$).} For any $w\ge 1$, apply the block substitution rule from Proposition~\ref{prop:es-cc} (with $a_v=-1,b_v=+1$) replacing every element of $S$ by a consecutive blob of size $2w-1$ (with any internal 3-signotope), giving a signotope $S_w$ of size $N_w:=(2w-1)m$. Suppose $P_1<\cdots<P_t$ are separated parts of width $w$ in common convex type. Choose
+\[
+  x_1 := \min P_1, \quad x_2 := \max P_2, \quad x_{t-1} := \min P_{t-1}, \quad x_t := \max P_t,
+\]
+and arbitrary $x_i\in P_i$ for $3\le i\le t-2$ (possible since $t\ge 4$ implies $2<t-1$). If $x_1$ and $x_2$ lay in one blob, that interval would contain all of $P_1\cup P_2$ (at least $2w$ elements), impossible. Likewise $x_{t-1}$ and $x_t$ lie in distinct blobs, and by interval convexity neither $x_1$ nor $x_t$ shares a blob with any other $x_k$. Any remaining repeated blob would hold two elements $x_i<x_j$ with outsiders $x_1$ before and $x_t$ after, yielding the middle-repeat packet $(-1,z,z,+1)$, which is non-convex. Hence all $x_i$ lie in distinct blobs, giving a forbidden convex $t$-subset in $S$.
+
+Thus $M_w(t)\ge (2w-1)m+1$ for all $w\ge 1$. At $w=2$, $N_2=3m\ge M(t)$ gives $\alpha_t^*\le 1/(3m)$. Finally, for every $N\ge 1$, set $w:=\lceil (N/m+1)/2\rceil$ (so $N\le (2w-1)m$) and restrict $S_w$ to its first $N$ elements. Any separated common convex $t$-type in this restriction lifts to $S_w$ and therefore has width $s\le w-1 < (N/m+1)/2$. Consequently $\limsup_{N\to\infty} g_t(N)/N \le \frac{1}{2(M(t)-1)}$.
+\end{proof}
+
+\section{Formal Verification and Deterministic Replay}\label{sec:formal}
+
+All main results in this paper (Theorems~\ref{thm:direct}--\ref{thm:ceilings}) have been formally proved from first principles in pure stock Lean~\texttt{v4.37.1} (\texttt{module} mode, using only \texttt{Init} and \texttt{Std}, with no Mathlib dependency). Every theorem is verified by \texttt{leanchecker --fresh} (cold replay from \texttt{Init} and \texttt{Std}) and \texttt{leanchecker-paranoid}, with axiom footprints strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} and zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, custom axioms, or \texttt{unsafe} code. Table~\ref{tab:lean-map} records the one-to-one mapping between the statements in Section~\ref{sec:intro} and the frozen declarations in \texttt{lean/\allowbreak PosFracSignotopesChallenge.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Checked Lean~\texttt{v4.37.1} declarations (all under namespace \texttt{PosFracSignotopes}).}
+\label{tab:lean-map}
+{\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Manuscript result & Scope & Checked Lean declaration \\
+\midrule
+Theorem~\ref{thm:direct} (direct threshold) & $t\ge 3,\,2\le p,q\le t,\,s\ge 1$ & \texttt{direct\_cup\_cap} \\
+Theorem~\ref{thm:posfrac}, Eq.~\eqref{eq:thick-all} ($1024$) & $t\ge 3,\,s\ge 1$ & \texttt{thick\_all} \\
+Theorem~\ref{thm:posfrac} ($172$, $T_0=2^{120}$) & $t\ge 2^{120},\,s\ge 1$ & \texttt{thick\_large} \\
+Theorem~\ref{thm:posfrac}, Eq.~\eqref{eq:alpha-bounds} & $t\ge 3,\,N\ge M(t)$ & \texttt{alpha\_uniform} \\
+Theorem~\ref{thm:ordinary} (upper, $1024$) & $t\ge 3$ & \texttt{ord\_all} \\
+Theorem~\ref{thm:ordinary} (upper, $140$, $T_0=2^{120}$) & $t\ge 2^{120}$ & \texttt{ord\_large} \\
+Theorem~\ref{thm:ceilings}(1) ($1/M(t)$) & $t\ge 3$ & \texttt{ceiling\_hitting} \\
+Theorem~\ref{thm:ceilings}(1) ($1/(2(M(t)-1))$) & $t\ge 3$ & \texttt{ceiling\_2M\_all} \\
+Theorem~\ref{thm:ceilings}(2), Eq.~\eqref{eq:ceil-5} & $t\ge 4$ & \texttt{ceiling\_5M} \\
+Theorem~\ref{thm:ceilings}(3) ($M_w(t)\ge (2w-1)m+1$) & $t\ge 4,\,w\ge 1$ & \texttt{ceiling\_blowup} \\
+Theorem~\ref{thm:ceilings}(3) (frequent / $\liminf$) & $t\ge 4$ & \texttt{ceiling\_blowup\_freq} \\
+Theorem~\ref{thm:ceilings}(3), Eq.~\eqref{eq:ceil-limsup} & $t\ge 4$, true $\limsup$ & \texttt{ceiling\_blowup\_limsup} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Equation~\eqref{eq:cc-pin} follows immediately from \texttt{direct\_cup\_cap} by taking $p=q=t$ and $s=\lfloor N/(2^{33}t^3 C(t,t))\rfloor$ (and Proposition~\ref{prop:es-cc} for $C(t,t)+1\le N<2^{33}t^3 C(t,t)$), while the classical lower bound $M(t)\ge 2^{t-2}+1$ in Theorem~\ref{thm:ordinary} is proved in Proposition~\ref{prop:es-cc} and used internally in \texttt{ceiling\_blowup\_limsup}. Note that the Lean statements use the integer floor $\lfloor t^{1/3}\rfloor$ (\texttt{PosFracSignotopes.\allowbreak Block.\allowbreak cubeRootFloor}, specified by $c^3\le t<(c+1)^3$) and $\lceil\log_2 t\rceil$ (\texttt{PosFracSignotopes.\allowbreak Block.\allowbreak ceilLog2}) without any real-number or floating-point approximations, and explicitly prove the existence of $M(t)$ (\texttt{PosFracSignotopes.\allowbreak Thick.\allowbreak ESThresholdExists}) in every theorem mentioning it.
+
+In addition, the standalone deterministic Python script \texttt{verify/verify\_bounds.py} (standard library only) independently replays all numerical inequalities in Sections~\ref{sec:direct}--\ref{sec:contract}, including the $1024$, $891.04$, $172$, and $140$ constants, their explicit thresholds, and worst-case integer backward summations for $u\le 2000$, together with exhaustive packet and separated-pair verification of the five-label $(0,3,2,1,4)$ substitution for all bases of sizes $3\le n\le 5$ and all $\binom{20}{8}$ choices of four separated pairs on each $4$-label avoider, and packet and sampled collision checks of the $(2w-1)$-element blow-up at $t=4,w\in\{2,3\}$.
+
+\section*{Acknowledgements and Use of Automated Tools}
+
+Automated reasoning tools and large language models were used to assist with proof search, computational verification, manuscript preparation, and formalization.
+All mathematical definitions, arguments, and statements remain the sole responsibility of the author.
+All main theorems reported here were independently checked from scratch in stock Lean~4.37.1 (\texttt{module} mode) with \texttt{leanchecker --fresh} and \texttt{leanchecker-paranoid}, depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, and all numerical inequalities and finite constructions were additionally replayed deterministically in exact arithmetic.
+
+\begin{thebibliography}{99}
+
+\bibitem{BV98}
+I.~B\'ar\'any and P.~Valtr,
+\emph{A positive fraction Erd\H{o}s--Szekeres theorem},
+Discrete Comput. Geom. \textbf{19} (1998), 335--342.
+
+\bibitem{BV24}
+B.~Bukh and A.~Vasileuski,
+\emph{New bounds for the same-type lemma},
+Electron. J. Combin. \textbf{31} (2024), \#P2.60 (arXiv:2309.10731).
+
+\bibitem{ES35}
+P.~Erd\H{o}s and G.~Szekeres,
+\emph{A combinatorial problem in geometry},
+Compositio Math. \textbf{2} (1935), 463--470.
+
+\bibitem{ES61}
+P.~Erd\H{o}s and G.~Szekeres,
+\emph{On some extremum problems in elementary geometry},
+Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. \textbf{3--4} (1960--1961), 53--62.
+
+\bibitem{FW01}
+S.~Felsner and H.~Weil,
+\emph{Sweeps, arrangements and signotopes},
+Discrete Appl. Math. \textbf{109} (2001), 67--94.
+
+\bibitem{FPS15}
+J.~Fox, J.~Pach, and A.~Suk,
+\emph{A polynomial regularity lemma for semi-algebraic hypergraphs and its applications in geometry and property testing},
+arXiv:1502.01730 (2015).
+
+\bibitem{HMPT20}
+A.~Holmsen, H.~N.~Mojarrad, J.~Pach, and G.~Tardos,
+\emph{Two extensions of the Erd\H{o}s--Szekeres problem},
+J. Eur. Math. Soc. \textbf{22} (2020), 3981--3995.
+
+\bibitem{HSS26a}
+Y.~Hu, G.~Shao, and G.~Shen,
+\emph{A new upper bound for the Erd\H{o}s--Szekeres conjecture},
+arXiv:2611.29344v4 (December 2026).
+
+\bibitem{HSS26b}
+Y.~Hu, G.~Shao, and G.~Shen,
+\emph{The Erd\H{o}s--Szekeres conjecture up to a polynomial factor},
+arXiv:2612.37321v1 (December 2026).
+
+\bibitem{PS98}
+J.~Pach and J.~Solymosi,
+\emph{Canonical theorems for convex sets},
+Discrete Comput. Geom. \textbf{19} (1998), 427--435.
+
+\bibitem{PV02}
+A.~P\'or and P.~Valtr,
+\emph{The partitioned version of the Erd\H{o}s--Szekeres theorem},
+Discrete Comput. Geom. \textbf{28} (2002), 625--637.
+
+\bibitem{Suk17}
+A.~Suk,
+\emph{On the Erd\H{o}s--Szekeres convex polygon problem},
+J. Amer. Math. Soc. \textbf{30} (2017), 1047--1053.
+
+\bibitem{SZ24}
+A.~Suk and J.~Zeng,
+\emph{A positive fraction Erd\H{o}s--Szekeres theorem and its applications},
+Discrete Comput. Geom. \textbf{71} (2024), 308--325 (arXiv:2112.01750).
+
+\end{thebibliography}
+
+\end{document}

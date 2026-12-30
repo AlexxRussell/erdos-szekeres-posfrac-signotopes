@@ -1,0 +1,15 @@
+name = "PosFracSignotopes"
+version = "0.1.0"
+defaultTargets = ["PosFracSignotopes", "PosFracSignotopesSolution", "Check"]
+
+[[lean_lib]]
+name = "PosFracSignotopes"
+
+[[lean_lib]]
+name = "PosFracSignotopesChallenge"
+
+[[lean_lib]]
+name = "PosFracSignotopesSolution"
+
+[[lean_lib]]
+name = "Check"
